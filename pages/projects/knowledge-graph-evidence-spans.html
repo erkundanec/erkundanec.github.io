@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="An automated pipeline that builds a supply-chain knowledge graph where every claim is tied to a span in its source.">
+  <meta name="description" content="An automated pipeline from documents to a knowledge graph, with every fact traced to its source and a light human fact check.">
   <meta name="author" content="Kundan Kumar">
   <title>Knowledge graph with evidence spans | Kundan Kumar</title>
 
@@ -36,25 +36,27 @@
         </header>
 
         <figure class="case-figure">
-          <img src="../../assets/images/projects/knowledge-graph-evidence-spans.svg" alt="Diagram: sources, extractor, span check, verifier, graph, rejected">
+          <img src="../../assets/images/projects/knowledge-graph-evidence-spans.svg" alt="Diagram: documents, extractor, span check, verifier, graph, rejected, human check">
         </figure>
 
         <section class="about-text case-text">
+          <h3 class="h3">Status</h3>
+          <p>In development. What follows comes from development testing, not production use.</p>
           <h3 class="h3">Problem</h3>
-          <p>A lender wanted to ask how events such as a drought or a supply disruption reach its borrowers, and to see the evidence behind every answer. That needs a supply-chain knowledge graph that can be audited and extended as new crops, regions and sources are added.</p>
+          <p>Turning documents into a knowledge graph usually takes long manual curation, whether the source is unstructured text or structured records. The goal of this project is to automate it: documents in, knowledge graph out, with only a light human fact check. The same pipeline should carry across domains such as agriculture and medicine.</p>
           <h3 class="h3">Constraints</h3>
-          <p>Every fact has to be traceable to the text it came from. A wrong link is worse than a missing one: a wrong merge sends risk to the wrong borrower. The graph has to grow without a rebuild.</p>
+          <p>Every fact has to be traceable to the text it came from, so a person can check it in seconds. A wrong link is worse than a missing one. Adding a new domain or a new source should not mean rebuilding the graph.</p>
           <h3 class="h3">What I built</h3>
-          <p>A knowledge graph automation pipeline. An extractor reads news and documents and proposes claims: entities, relations and the exact text that supports them, with character offsets into the source.</p>
-          <p>Each claim then passes two gates. A span check rejects any claim whose quoted text is not found at the stated offsets. A separate verifier model checks the claim against the source text. It never sees the extractor&#x27;s confidence, so it cannot simply agree with it. Three routing thresholds (0.90, 0.65 and 0.20) decide whether a claim is accepted, verified or rejected, and they carry the label &quot;not calibrated&quot; until a labelled set says otherwise.</p>
+          <p>A knowledge graph automation pipeline. An extractor reads each document and proposes facts: entities, relations and the exact text that supports them, with character offsets into the source.</p>
+          <p>Each fact then passes two gates. A span check rejects any fact whose quoted text is not found at the stated offsets. A separate verifier model checks the fact against the source text. It never sees the extractor&#x27;s confidence, so it cannot simply agree with it. Confident facts go into the graph, failed ones are rejected, and the uncertain middle goes to a person for a fact check, with the evidence already highlighted.</p>
           <p>Entity resolution is biased against merging, because a wrong merge costs more than a missed one.</p>
-          <h3 class="h3">What was measured</h3>
-          <p>Question answering on 19 gold questions: 10 the system should answer with citations and 9 it should refuse. Answers and refusals are scored separately, because an average hides a system that refuses everything.</p>
+          <h3 class="h3">How it is evaluated</h3>
+          <p>Question answering is scored on two things separately: correct answers with citations, and correct refusals for questions the graph cannot answer. An average of the two hides a system that refuses everything.</p>
           <h3 class="h3">What went wrong</h3>
-          <p>An early bug made the verifier reject 18,582 of 18,582 claims. Nothing reached the graph, which is what a gate should do when its input is broken.</p>
-          <p>A Latin species name and its common name once became two nodes. The fix was identity patterns in the ontology, not a looser matching threshold.</p>
+          <p>An early bug made the verifier reject every single fact. Nothing reached the graph, which is what a gate should do when its input is broken.</p>
+          <p>A species&#x27; scientific name and its common name once became two nodes. The fix was identity patterns in the ontology, not a looser matching threshold.</p>
           <h3 class="h3">What I would do differently</h3>
-          <p>Build the labelled set earlier, so the routing thresholds can be calibrated instead of guessed.</p>
+          <p>Build a labelled set early, so the routing between accept, human check and reject can be calibrated instead of guessed.</p>
         </section>
       </article>
     </div>
