@@ -1056,6 +1056,8 @@ border-radius: 20px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+  margin-left: 45px;   /* same indent as the timeline lists, under the heading text */
+  margin-bottom: 30px;
 }
 
 .skill-card {
@@ -1789,6 +1791,8 @@ textarea.form-input::-webkit-resizer { display: none; }
    */
 
   .timeline-list { margin-left: 65px; }
+
+  .skill-grid { margin-left: 65px; }
 
   .timeline-item:not(:last-child)::before { left: -40px; }
 
