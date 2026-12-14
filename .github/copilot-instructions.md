@@ -101,7 +101,7 @@ Navigate to `http://localhost:8000`
 
 - Components: kebab-case HTML files in `/components/`
 - Assets: organized in `/assets/{css,js,images}/`
-- Detail pages: case studies in `pages/projects/`, plus older detail and teaching pages in the root (e.g. `machine-learning.html`) and `pages/visualTrading.html`. They have no navbar; their sidebar is an empty `#sidebar-container` that loader.js fills from `components/sidebar.html`. Pages in subfolders set `<body data-base="../">` (or `../../`) so loader.js can find components and fix the components' `./` links.
+- Detail pages: case studies in `pages/projects/`, plus older detail and teaching pages in the root (e.g. `machine-learning.html`) and `pages/visualTrading.html`. They load the same sidebar and menu (`#sidebar-container`, `#navbar-container`) from the components. `<body data-section="project">` (or `content`) sets which menu item is highlighted, and menu clicks open that section of index.html. Case studies carry their own Open Graph tags and a `<slug>-og.png` preview image (LinkedIn does not accept SVG). Pages in subfolders set `<body data-base="../">` (or `../../`) so loader.js can find components and fix the components' `./` links.
 
 ### CSS Architecture
 

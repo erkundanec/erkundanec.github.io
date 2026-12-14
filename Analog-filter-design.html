@@ -32,7 +32,7 @@
   <script src="./assets/js/loader.js"></script>
 </head>
 
-<body>
+<body data-section="content">
 
   <!--
     - #MAIN
@@ -51,7 +51,15 @@
 
 
     <div class="main-content">
+      <nav class="navbar" data-navbar>
+        <div id="navbar-container"></div>
+      </nav>
+
       <article class="about  active" data-page="about">
+        <a href="./index.html#content" class="back-link">
+          <ion-icon name="arrow-back-outline"></ion-icon>
+          <span>All teaching</span>
+        </a>
         <!-- <li class="social-item-home">
           <a href="./index.html#content" class="social-link">
             <i class="fa fa-home" aria-hidden="true"></i>
@@ -65,13 +73,6 @@
         <div class="title-wrapper">
          
           <h2 class="h2 ">Digital Image Processing</h2>
-          <li class="social-item-home">
-            <a href="index.html#project-page-index" class="social-link">
-              <div class="icon-box">
-                <ion-icon name="home"></ion-icon>
-              </div>
-            </a>
-          </li>
         </div>
         </section>
 

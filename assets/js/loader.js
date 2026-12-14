@@ -104,6 +104,21 @@ function initializeNavigation() {
 }
 
 /**
+ * Navigation on detail pages, which have the menu but not the sections
+ */
+function initializeDetailNavigation() {
+  const current = document.body.dataset.section;
+
+  document.querySelectorAll("[data-nav-link]").forEach(link => {
+    const name = link.textContent.trim().toLowerCase();
+    link.classList.toggle("active", name === current);
+    link.addEventListener("click", () => {
+      location.href = `${getBasePath()}index.html#${name}`;
+    });
+  });
+}
+
+/**
  * Main initialization function
  */
 document.addEventListener('DOMContentLoaded', async () => {
@@ -125,13 +140,17 @@ document.addEventListener('DOMContentLoaded', async () => {
       .filter(present)
       .map(name => loadComponent(`${name}-container`, `./components/${name}.html`)));
 
-    if (present('navbar')) {
-      // Initialize navigation after all components are loaded
+    if (present('navbar') && present('about')) {
+      // Home page: initialize navigation after all components are loaded
       initializeNavigation();
 
       // Show the section named in the URL hash (e.g. index.html#project), else About
       const requested = decodeURIComponent(location.hash.slice(1)).toLowerCase();
       if (!requested || !showPage(requested)) showPage('about');
+    } else if (present('navbar')) {
+      // Detail page: the menu opens that section of the home page,
+      // and the section this page belongs to (<body data-section="project">) is highlighted
+      initializeDetailNavigation();
     }
 
     // Filters and contact form (script.js)
