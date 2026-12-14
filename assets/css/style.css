@@ -2612,3 +2612,16 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 .cert-list .project-category { margin-left: 0; }
+
+/* About page cards fade up once as they come into view (script.js initializeReveal) */
+.service-item.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.service-item.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}

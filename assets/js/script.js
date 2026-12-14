@@ -89,7 +89,34 @@ function initializeContactForm() {
 
 
 
+/**
+ * About page cards fade up once as they come into view, one after another.
+ * Skipped for reduced motion; without JavaScript the cards simply show.
+ */
+function initializeReveal() {
+  const items = document.querySelectorAll(".service-item");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (items.length === 0 || reduceMotion || !("IntersectionObserver" in window)) return;
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("revealed");
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.15 });
+
+  items.forEach((item, i) => {
+    item.style.setProperty("--reveal-delay", `${i * 80}ms`);
+    item.classList.add("reveal");
+    observer.observe(item);
+  });
+}
+
+
+
 function initializeInteractions() {
   document.querySelectorAll("[data-page]").forEach(initializeFilters);
   initializeContactForm();
+  initializeReveal();
 }
