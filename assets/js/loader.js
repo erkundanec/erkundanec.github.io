@@ -1,8 +1,16 @@
 // filepath: assets/js/loader.js
 /**
+ * Path from the current page to the site root, e.g. "../" for pages/projects/x.html.
+ * Set with <body data-base="../../">; defaults to "./" for index.html.
+ */
+function getBasePath() {
+  return document.body.dataset.base || './';
+}
+
+/**
  * Loads an HTML component into a specified container element
  * @param {string} elementId - The ID of the container element
- * @param {string} componentPath - The path to the component HTML file
+ * @param {string} componentPath - The path to the component HTML file, relative to the site root
  * @returns {Promise<boolean>} - Returns true if loaded successfully, false otherwise
  */
 async function loadComponent(elementId, componentPath) {
@@ -13,13 +21,22 @@ async function loadComponent(elementId, componentPath) {
       return false;
     }
     
-    const res = await fetch(componentPath);
+    const base = getBasePath();
+    const res = await fetch(base + componentPath.replace(/^\.\//, ''));
     if (!res.ok) {
       throw new Error(`HTTP error! status: ${res.status}`);
     }
     
     const html = await res.text();
     container.innerHTML = html;
+
+    // Components use root-relative "./" links; point them at the root from pages lower down
+    if (base !== './') {
+      container.querySelectorAll('[src^="./"], [href^="./"]').forEach(el => {
+        const attr = el.hasAttribute('src') ? 'src' : 'href';
+        el.setAttribute(attr, base + el.getAttribute(attr).slice(2));
+      });
+    }
     return true;
   } catch (error) {
     console.error(`Failed to load component from ${componentPath}:`, error);
@@ -44,32 +61,43 @@ function initializeSidebar() {
 }
 
 /**
+ * Shows the page whose data-page matches the given name and marks its nav link active.
+ * Nav buttons are matched by their text, so their order need not follow the containers.
+ */
+function showPage(name) {
+  const pages = document.querySelectorAll("[data-page]");
+  const navigationLinks = document.querySelectorAll("[data-nav-link]");
+  let found = false;
+
+  pages.forEach(page => {
+    const isTarget = page.dataset.page === name;
+    page.classList.toggle("active", isTarget);
+    found = found || isTarget;
+  });
+  navigationLinks.forEach(link => {
+    link.classList.toggle("active", link.textContent.trim().toLowerCase() === name);
+  });
+  return found;
+}
+
+/**
  * Initializes navigation link functionality
  */
 function initializeNavigation() {
   const navigationLinks = document.querySelectorAll("[data-nav-link]");
-  const pages = document.querySelectorAll("[data-page]");
 
-  if (navigationLinks.length === 0 || pages.length === 0) {
+  if (navigationLinks.length === 0) {
     console.warn('Navigation elements not found');
     return;
   }
 
-  // Add event listener to all navigation links
-  navigationLinks.forEach((link, index) => {
+  navigationLinks.forEach(link => {
     link.addEventListener("click", function () {
-      const targetPage = this.innerHTML.toLowerCase();
-      
-      pages.forEach((page, pageIndex) => {
-        if (targetPage === page.dataset.page) {
-          page.classList.add("active");
-          navigationLinks[pageIndex]?.classList.add("active");
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        } else {
-          page.classList.remove("active");
-          navigationLinks[pageIndex]?.classList.remove("active");
-        }
-      });
+      const name = this.textContent.trim().toLowerCase();
+      if (showPage(name)) {
+        history.replaceState(null, '', '#' + name);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     });
   });
 }
@@ -89,28 +117,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeSidebar();
     
     // Load other components in parallel for better performance
-    await Promise.all([
-      loadComponent('about-container', './components/about.html'),
-      loadComponent('resume-container', './components/resume.html'),
-      loadComponent('project-container', './components/project.html'),
-      loadComponent('content-container', './components/content.html'),
-      loadComponent('blog-container', './components/blog.html'),
-      loadComponent('contact-container', './components/contact.html')
-    ]);
+    // Detail pages only have a sidebar container, so load just what is present
+    const sections = ['about', 'resume', 'project', 'content', 'blog', 'contact'];
+    await Promise.all(sections
+      .filter(name => document.getElementById(`${name}-container`))
+      .map(name => loadComponent(`${name}-container`, `./components/${name}.html`)));
     
     // Initialize navigation after all components are loaded
     initializeNavigation();
     
-    // Show About section by default
-    const aboutSection = document.querySelector('[data-page="about"]');
-    const aboutNavLink = document.querySelector('[data-nav-link]');
-    
-    if (aboutSection) {
-      aboutSection.classList.add('active');
+    // Show the section named in the URL hash (e.g. index.html#project), else About
+    if (document.querySelector('[data-nav-link]')) {
+      const requested = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+      if (!requested || !showPage(requested)) showPage('about');
     }
-    if (aboutNavLink) {
-      aboutNavLink.classList.add('active');
-    }
+
+    // Filters and contact form (script.js)
+    if (typeof initializeInteractions === 'function') initializeInteractions();
     
     // --- CERTIFICATE SORTING ---
     const certList = document.querySelector('.cert-list');

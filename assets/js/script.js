@@ -1,5 +1,9 @@
 'use strict';
 
+// Interactive behaviour for the loaded components.
+// loader.js calls initializeInteractions() once all components are in the DOM;
+// sidebar toggle and page navigation live in loader.js.
+
 
 
 // element toggle function
@@ -7,116 +11,85 @@ const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
 
 
 
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
+/**
+ * Category filter (buttons on large screens, select list on small ones).
+ * Each section with a filter is handled on its own, so the project and
+ * content filters do not interfere with each other.
+ * Button text must match data-category values, case-insensitive.
+ */
+function initializeFilters(scope) {
+  const select = scope.querySelector("[data-select]");
+  const selectItems = scope.querySelectorAll("[data-select-item]");
+  const selectValue = scope.querySelector("[data-selecct-value]");
+  const filterBtn = scope.querySelectorAll("[data-filter-btn]");
+  const filterItems = scope.querySelectorAll("[data-filter-item]");
 
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
+  if (filterItems.length === 0) return;
 
-
-
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
-
-select.addEventListener("click", function () { elementToggleFunc(this); });
-
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
-
-  });
-}
-
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-
+  const filterFunc = function (selectedValue) {
+    filterItems.forEach(item => {
+      if (selectedValue === "all" || selectedValue === item.dataset.category) {
+        item.classList.add("active");
+      } else {
+        item.classList.remove("active");
+      }
+    });
   }
 
-}
+  if (select) {
+    select.addEventListener("click", function () { elementToggleFunc(this); });
+  }
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
+  selectItems.forEach(item => {
+    item.addEventListener("click", function () {
+      const selectedValue = this.innerText.toLowerCase();
+      if (selectValue) selectValue.innerText = this.innerText;
+      if (select) elementToggleFunc(select);
+      filterFunc(selectedValue);
+    });
   });
 
-}
+  let lastClickedBtn = filterBtn[0];
 
+  filterBtn.forEach(btn => {
+    btn.addEventListener("click", function () {
+      const selectedValue = this.innerText.toLowerCase();
+      if (selectValue) selectValue.innerText = this.innerText;
+      filterFunc(selectedValue);
 
-
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
-
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
-
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
-
+      lastClickedBtn?.classList.remove("active");
+      this.classList.add("active");
+      lastClickedBtn = this;
+    });
   });
 }
 
 
 
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
+/**
+ * Contact form: enable the send button only when every field is valid.
+ */
+function initializeContactForm() {
+  const form = document.querySelector("[data-form]");
+  const formInputs = document.querySelectorAll("[data-form-input]");
+  const formBtn = document.querySelector("[data-form-btn]");
 
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
+  if (!form || !formBtn) return;
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
+  formInputs.forEach(input => {
+    input.addEventListener("input", function () {
+      if (form.checkValidity()) {
+        formBtn.removeAttribute("disabled");
       } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
+        formBtn.setAttribute("disabled", "");
       }
-    }
-
+    });
   });
 }
 
 
+
+function initializeInteractions() {
+  document.querySelectorAll("[data-page]").forEach(initializeFilters);
+  initializeContactForm();
+}
