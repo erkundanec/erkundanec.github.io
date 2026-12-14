@@ -649,6 +649,14 @@ border-radius: 20px;
 
 .service-icon-box img { margin: auto; }
 
+.service-icon-box ion-icon {
+  display: block;
+  margin: auto;
+  font-size: 40px;
+  color: var(--orange-yellow-crayola);
+  --ionicon-stroke-width: 24px;
+}
+
 .service-content-box { text-align: center; }
 
 .service-item-title { margin-bottom: 7px; }
