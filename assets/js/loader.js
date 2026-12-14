@@ -1,7 +1,7 @@
 // filepath: assets/js/loader.js
 
 /**
- * Theme: the visitor's saved choice, else the device setting. Runs as soon as this
+ * Theme: the visitor's saved choice, else dark (the site's default). Runs as soon as this
  * script loads in <head>, so the page never draws in the wrong theme first.
  */
 const THEME_KEY = 'theme';
@@ -18,8 +18,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
 }
 
-applyTheme(getSavedTheme() ||
-  (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+applyTheme(getSavedTheme() === 'light' ? 'light' : 'dark');
 
 /**
  * Changes theme with the whole page in step: element transitions (such as the sidebar's
@@ -75,13 +74,6 @@ function initializeThemeToggle() {
   });
   updateThemeToggle();
 }
-
-// follow the device setting until the visitor picks a theme
-window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', event => {
-  if (getSavedTheme()) return;
-  applyTheme(event.matches ? 'light' : 'dark');
-  updateThemeToggle();
-});
 
 /**
  * Path from the current page to the site root, e.g. "../" for pages/projects/x.html.

@@ -134,7 +134,7 @@ Similar to projects, add items to [components/content.html](../components/conten
 
 ### Light and dark themes
 
-`loader.js` sets `<html data-theme="light|dark">` before the page draws: the visitor's saved choice (localStorage `theme`), else the device setting. Dark values are the `:root` variables; light values are a second set under `:root[data-theme="light"]` at the end of style.css. Use the variables for any colour (`--link`, `--navbar-bg`, `--white-2` for headings, `--light-gray` for text), never a literal, or it will not follow the theme. The toggle is the `[data-theme-toggle]` button in `components/sidebar.html`, grouped with the contacts arrow in `.sidebar-corner`.
+`loader.js` sets `<html data-theme="light|dark">` before the page draws: the visitor's saved choice (localStorage `theme`), else dark, the site's default. Dark values are the `:root` variables; light values are a second set under `:root[data-theme="light"]` at the end of style.css. Use the variables for any colour (`--link`, `--navbar-bg`, `--white-2` for headings, `--light-gray` for text), never a literal, or it will not follow the theme. The toggle is the `[data-theme-toggle]` button in `components/sidebar.html`, grouped with the contacts arrow in `.sidebar-corner`.
 
 ### Modifying Styles
 
