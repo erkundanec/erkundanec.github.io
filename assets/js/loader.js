@@ -1,4 +1,69 @@
 // filepath: assets/js/loader.js
+
+/**
+ * Theme: the visitor's saved choice, else the device setting. Runs as soon as this
+ * script loads in <head>, so the page never draws in the wrong theme first.
+ */
+const THEME_KEY = 'theme';
+
+function getSavedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch (error) {
+    return null;
+  }
+}
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+}
+
+applyTheme(getSavedTheme() ||
+  (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+
+function otherTheme() {
+  return document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+}
+
+/**
+ * The button shows the theme it switches to: a sun in dark mode, a moon in light mode
+ */
+function updateThemeToggle() {
+  const button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+  const label = `Switch to ${otherTheme()} theme`;
+  button.setAttribute('aria-label', label);
+  button.title = label;
+  button.querySelector('ion-icon')?.setAttribute('name', otherTheme() === 'light' ? 'sunny-outline' : 'moon-outline');
+}
+
+/**
+ * Wires up the sidebar's theme button; the choice is remembered across pages and visits
+ */
+function initializeThemeToggle() {
+  const button = document.querySelector('[data-theme-toggle]');
+  if (!button) return;
+
+  button.addEventListener('click', () => {
+    const next = otherTheme();
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch (error) {
+      // storage blocked: the choice lasts for this page only
+    }
+    updateThemeToggle();
+  });
+  updateThemeToggle();
+}
+
+// follow the device setting until the visitor picks a theme
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', event => {
+  if (getSavedTheme()) return;
+  applyTheme(event.matches ? 'light' : 'dark');
+  updateThemeToggle();
+});
+
 /**
  * Path from the current page to the site root, e.g. "../" for pages/projects/x.html.
  * Set with <body data-base="../../">; defaults to "./" for index.html.
@@ -145,6 +210,7 @@ function initializeDetailNavigation() {
  */
 function initializePage(present) {
   initializeSidebar();
+  initializeThemeToggle();
 
   if (present('navbar') && present('about')) {
     // Home page: initialize navigation after all components are loaded

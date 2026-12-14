@@ -68,6 +68,10 @@
   --light-gray: hsl(0, 0%, 84%);
   --light-gray-70: hsla(0, 0%, 84%, 0.7);
   --bittersweet-shimmer: hsl(0, 43%, 51%);
+  --link: #00BFFF;
+  --navbar-bg: hsla(240, 1%, 17%, 0.75);
+  --scrollbar-thumb: hsla(0, 0%, 100%, 0.1);
+  --scrollbar-thumb-hover: hsla(0, 0%, 100%, 0.15);
 
   /**
    * typography
@@ -108,6 +112,8 @@
 
   --transition-1: 0.25s ease;
   --transition-2: 0.5s ease-in-out;
+
+  color-scheme: dark;
 
 }
 
@@ -507,14 +513,14 @@ border-radius: 20px;
 
 .paper-link {
   /* color: var(--light-gray); */
-  color: #00BFFF;
+  color: var(--link);
   font-size: var(--fs-6);
   font-weight: var(--fw-300);
   line-height: 1.6;
 }
 
 .paper-w-link {
-  color: white;
+  color: var(--white-2);
   font-size: var(--fs-6);
   /* font-weight: bold; Make the font bold */
   font-weight: var(--fw-400);
@@ -558,7 +564,7 @@ border-radius: 20px;
   bottom: 0;
   left: 0;
   width: 100%;
-  background: hsla(240, 1%, 17%, 0.75);
+  background: var(--navbar-bg);
   backdrop-filter: blur(10px);
   border: 1px solid var(--jet);
   border-radius: 12px 12px 0 0;
@@ -1612,7 +1618,7 @@ textarea.form-input::-webkit-resizer { display: none; }
   }
 
   .cert-item a:hover {
-    color: rgba(60, 112, 255, 0.934);
+    color: var(--link);
 }
 
   .cert-icon-box {
@@ -2025,13 +2031,13 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   body::-webkit-scrollbar-thumb {
     border: 5px solid var(--smoky-black);
-    background: hsla(0, 0%, 100%, 0.1);
+    background: var(--scrollbar-thumb);
     border-radius: 20px;
-    box-shadow: inset 1px 1px 0 hsla(0, 0%, 100%, 0.11),
-                inset -1px -1px 0 hsla(0, 0%, 100%, 0.11);
+    box-shadow: inset 1px 1px 0 var(--scrollbar-thumb),
+                inset -1px -1px 0 var(--scrollbar-thumb);
   }
 
-  body::-webkit-scrollbar-thumb:hover { background: hsla(0, 0%, 100%, 0.15); }
+  body::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-thumb-hover); }
 
   body::-webkit-scrollbar-button { height: 60px; }
 
@@ -2131,7 +2137,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 .blue-text {
-  color:#00BFFF;
+  color:var(--link);
 }
 
 .dash-list {
@@ -2209,13 +2215,13 @@ textarea.form-input::-webkit-resizer { display: none; }
 /* Certificate link style: blue, no hover effect */
 .cert-list a,
 .project-category a {
-  color: #00BFFF;
+  color: var(--link);
   text-decoration: none;
 }
 
 .cert-list a:hover,
 .project-category a:hover {
-  color: #00BFFF;
+  color: var(--link);
 }
 
 /* Reduce font size for certificate date, issued by, and view certificate */
@@ -2271,7 +2277,7 @@ textarea.form-input::-webkit-resizer { display: none; }
 /* links inside running text (the reset makes every <a> a block) */
 .inline-link {
   display: inline;
-  color: #00BFFF;
+  color: var(--link);
 }
 
 .inline-link:hover { color: var(--light-gray-70); }
@@ -2433,4 +2439,123 @@ textarea.form-input::-webkit-resizer { display: none; }
   max-height: 560px;
   object-fit: contain;
   background: var(--eerie-black-1);
+}
+
+
+/**
+ * light theme: same layout, a second set of colour values.
+ * The theme is set on <html data-theme="..."> by loader.js before the page draws.
+ */
+
+:root[data-theme="light"] {
+  --bg-gradient-onyx: linear-gradient(to bottom right, hsl(220, 14%, 97%) 3%, hsl(220, 14%, 91%) 97%);
+  --bg-gradient-jet: linear-gradient(to bottom right, hsl(0, 0%, 100%) 0%, hsl(220, 20%, 98%) 100%), hsl(0, 0%, 100%);
+  --bg-gradient-yellow-1: linear-gradient(to bottom right, hsl(38, 92%, 50%) 0%, hsla(36, 100%, 60%, 0) 50%);
+  --bg-gradient-yellow-2: linear-gradient(135deg, hsla(40, 100%, 55%, 0.18) 0%, hsla(35, 100%, 60%, 0) 60%), hsl(0, 0%, 100%);
+  --border-gradient-onyx: linear-gradient(to bottom right, hsl(220, 13%, 84%) 0%, hsla(220, 13%, 84%, 0.4) 50%);
+  --text-gradient-yellow: linear-gradient(to right, hsl(38, 92%, 45%), hsl(30, 90%, 45%));
+
+  --jet: hsl(220, 13%, 86%);
+  --onyx: hsl(220, 14%, 93%);
+  --eerie-black-1: hsl(220, 16%, 97%);
+  --eerie-black-2: hsl(0, 0%, 100%);
+  --smoky-black: hsl(220, 16%, 93%);
+  --white-1: hsl(220, 20%, 10%);
+  --white-2: hsl(220, 18%, 14%);
+  --orange-yellow-crayola: hsl(35, 85%, 34%);
+  --vegas-gold: hsl(38, 60%, 38%);
+  --light-gray: hsl(220, 9%, 28%);
+  --light-gray-70: hsla(220, 9%, 28%, 0.78);
+  --link: #0a5fb4;
+  --navbar-bg: hsla(0, 0%, 100%, 0.82);
+  --scrollbar-thumb: hsla(220, 15%, 20%, 0.18);
+  --scrollbar-thumb-hover: hsla(220, 15%, 20%, 0.28);
+
+  --shadow-1: -4px 8px 24px hsla(220, 30%, 20%, 0.08);
+  --shadow-2: 0 16px 30px hsla(220, 30%, 20%, 0.08);
+  --shadow-3: 0 16px 40px hsla(220, 30%, 20%, 0.12);
+  --shadow-4: 0 25px 50px hsla(220, 30%, 20%, 0.06);
+  --shadow-5: 0 24px 80px hsla(220, 30%, 20%, 0.1);
+
+  color-scheme: light;
+}
+
+/* the gold status tag needs a darker tint on white */
+:root[data-theme="light"] .project-tag.status { border-color: hsla(35, 85%, 34%, 0.35); }
+
+/**
+ * theme toggle: a corner tab on the sidebar card, like the contacts arrow
+ */
+
+/* the toggle and the contacts arrow sit together in the card's top-right corner */
+.sidebar-corner {
+  position: absolute;
+  top: -15px;
+  right: -15px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  z-index: 1;
+}
+
+.sidebar-corner .info_more-btn {
+  position: relative;
+  top: auto;
+  right: auto;
+}
+
+/* same offsets the contacts arrow uses on its own at this width */
+@media (min-width: 580px) {
+  .sidebar-corner {
+    top: -30px;
+    right: -30px;
+  }
+
+  .theme-toggle { padding: 11px; }
+}
+
+.theme-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--orange-yellow-crayola);
+  background: var(--border-gradient-onyx);
+  padding: 9px;
+  border-radius: 0 0 12px 12px;
+  box-shadow: var(--shadow-2);
+  transition: var(--transition-1);
+  z-index: 1;
+}
+
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  background: var(--bg-gradient-jet);
+  transition: var(--transition-1);
+  z-index: -1;
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible { background: var(--bg-gradient-yellow-1); }
+
+.theme-toggle:hover::before,
+.theme-toggle:focus-visible::before { background: var(--bg-gradient-yellow-2); }
+
+/* on wide screens the contacts arrow is hidden, so the toggle takes the card's own corner */
+@media (min-width: 1250px) {
+  .sidebar-info { position: static; }
+
+  .sidebar-corner {
+    top: 0;
+    right: 0;
+  }
+
+  .theme-toggle {
+    padding: 10px;
+    border-radius: 0 15px;
+  }
 }
