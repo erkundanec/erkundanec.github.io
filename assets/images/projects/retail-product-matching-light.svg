@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: new product, exception registry, matching, confidence, accept, review, new product">
+<rect width="800" height="450" fill="#f7f8fa"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a7aeb9"/></marker></defs>
+<line x1="164" y1="186" x2="211" y2="159" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="164" y1="264" x2="211" y2="291" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="354" y1="159" x2="406" y2="186" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="354" y1="291" x2="406" y2="264" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="546" y1="186" x2="641" y2="129" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="554" y1="225" x2="606" y2="225" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="546" y1="264" x2="641" y2="321" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<rect x="25" y="190" width="140" height="70" rx="12" fill="#ffffff" stroke="#a7aeb9" stroke-width="1.5"/>
+<text x="95" y="221" fill="#2b303a" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">New product</text>
+<text x="95" y="241" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">descriptions</text>
+<rect x="190" y="85" width="180" height="70" rx="12" fill="#ffffff" stroke="#b06d0c" stroke-width="2"/>
+<text x="280" y="116" fill="#b06d0c" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Exception registry</text>
+<text x="280" y="136" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">known cases</text>
+<rect x="200" y="295" width="160" height="70" rx="12" fill="#ffffff" stroke="#b06d0c" stroke-width="2"/>
+<text x="280" y="326" fill="#b06d0c" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Matching</text>
+<text x="280" y="346" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">LLM where needed</text>
+<rect x="410" y="190" width="140" height="70" rx="12" fill="#ffffff" stroke="#b06d0c" stroke-width="2"/>
+<text x="480" y="221" fill="#b06d0c" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Confidence</text>
+<text x="480" y="241" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">score</text>
+<rect x="620" y="75" width="140" height="50" rx="12" fill="#ffffff" stroke="#a7aeb9" stroke-width="1.5"/>
+<text x="690" y="106" fill="#2b303a" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Accept</text>
+<rect x="610" y="195" width="160" height="60" rx="12" fill="#ffffff" stroke="#a7aeb9" stroke-width="1.5"/>
+<text x="690" y="221" fill="#2b303a" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Review</text>
+<text x="690" y="241" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">top-5 list</text>
+<rect x="620" y="325" width="140" height="50" rx="12" fill="#ffffff" stroke="#a7aeb9" stroke-width="1.5"/>
+<text x="690" y="356" fill="#2b303a" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">New product</text>
+</svg>

@@ -2564,3 +2564,8 @@ textarea.form-input::-webkit-resizer { display: none; }
 .theme-switching *,
 .theme-switching *::before,
 .theme-switching *::after { transition: none !important; }
+
+/* generated diagrams come as a dark/light pair; show the one matching the theme */
+.only-light { display: none !important; }
+:root[data-theme="light"] .only-light { display: block !important; }
+:root[data-theme="light"] .only-dark { display: none !important; }

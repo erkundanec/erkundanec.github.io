@@ -54,7 +54,7 @@
         </header>
 
         <figure class="case-figure">
-          <img src="../../assets/images/projects/ai-platform-backend.svg" alt="Diagram: a daily schedule starts ingestion; events then trigger filtering, analysis and verification in turn. Analysis reads the knowledge graph and writes to the database; verification sends a Slack alert on any failure; task results are cached so retries reuse finished work">
+          <img class="only-dark" src="../../assets/images/projects/ai-platform-backend.svg" alt="Diagram: a daily schedule starts ingestion; events then trigger filtering, analysis and verification in turn. Analysis reads the knowledge graph and writes to the database; verification sends a Slack alert on any failure; task results are cached so retries reuse finished work" loading="lazy"><img class="only-light" src="../../assets/images/projects/ai-platform-backend-light.svg" alt="Diagram: a daily schedule starts ingestion; events then trigger filtering, analysis and verification in turn. Analysis reads the knowledge graph and writes to the database; verification sends a Slack alert on any failure; task results are cached so retries reuse finished work" loading="lazy">
         </figure>
 
         <section class="about-text case-text">
@@ -67,7 +67,7 @@
           <p>All the integration code that joins the modules from different repositories into one platform.</p>
           <p>GitHub integration across the repositories, Docker images built in GitHub Actions, deployment to Microsoft Azure, and running the platform in production.</p>
           <figure class="case-figure">
-            <img src="../../assets/images/projects/ai-platform-backend-architecture.svg" alt="Diagram: the front end and the LLM assistant call the backend API I built, which connects the database and the platform modules and is deployed with GitHub Actions and Docker to Azure">
+            <img class="only-dark" src="../../assets/images/projects/ai-platform-backend-architecture.svg" alt="Diagram: the front end and the LLM assistant call the backend API I built, which connects the database and the platform modules and is deployed with GitHub Actions and Docker to Azure" loading="lazy"><img class="only-light" src="../../assets/images/projects/ai-platform-backend-architecture-light.svg" alt="Diagram: the front end and the LLM assistant call the backend API I built, which connects the database and the platform modules and is deployed with GitHub Actions and Docker to Azure" loading="lazy">
           </figure>
           <h3 class="h3">Daily pipeline orchestration</h3>
           <p>I built the orchestration that keeps the platform&#x27;s data current, using Prefect. It is four flows, each deployed separately. Ingestion runs on a daily schedule; when it finishes, an event triggers relevance filtering; when filtering finishes, another event triggers the analysis flow; and when analysis completes, a verification flow checks the whole run.</p>

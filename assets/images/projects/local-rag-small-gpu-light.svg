@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: question, router, declined, hybrid retrieval, relevance gate, 3b model">
+<rect width="800" height="450" fill="#f7f8fa"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a7aeb9"/></marker></defs>
+<line x1="144" y1="225" x2="161" y2="225" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="230" y1="264" x2="230" y2="356" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<text x="230" y="303" fill="#2b303a" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">no</text>
+<line x1="293" y1="186" x2="337" y2="159" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<text x="315" y="166" fill="#2b303a" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">yes</text>
+<line x1="400" y1="159" x2="400" y2="291" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<line x1="484" y1="292" x2="541" y2="266" stroke="#a7aeb9" stroke-width="2" marker-end="url(#a)"/>
+<rect x="20" y="195" width="120" height="60" rx="12" fill="#ffffff" stroke="#a7aeb9" stroke-width="1.5"/>
+<text x="80" y="231" fill="#2b303a" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Question</text>
+<rect x="165" y="190" width="130" height="70" rx="12" fill="#ffffff" stroke="#b06d0c" stroke-width="2"/>
+<text x="230" y="221" fill="#b06d0c" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Router</text>
+<text x="230" y="241" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">in scope?</text>
+<rect x="165" y="360" width="130" height="50" rx="12" fill="#ffffff" stroke="#a7aeb9" stroke-width="1.5"/>
+<text x="230" y="391" fill="#2b303a" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Declined</text>
+<rect x="320" y="85" width="160" height="70" rx="12" fill="#ffffff" stroke="#b06d0c" stroke-width="2"/>
+<text x="400" y="116" fill="#b06d0c" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Hybrid retrieval</text>
+<text x="400" y="136" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">rank fusion</text>
+<rect x="320" y="295" width="160" height="70" rx="12" fill="#ffffff" stroke="#b06d0c" stroke-width="2"/>
+<text x="400" y="326" fill="#b06d0c" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Relevance gate</text>
+<text x="400" y="346" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">context budget</text>
+<rect x="545" y="185" width="170" height="80" rx="12" fill="#ffffff" stroke="#a7aeb9" stroke-width="1.5"/>
+<text x="630" y="211" fill="#2b303a" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">3B model</text>
+<text x="630" y="231" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">4 GB GPU</text>
+<text x="630" y="251" fill="#2b303a" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">answer + citations</text>
+</svg>
