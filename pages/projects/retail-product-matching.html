@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Incremental matching of new products to a catalogue, with confidence bands that decide who sees what.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Retail product matching with a human in the loop | Kundan Kumar</title>
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Retail product matching with a human in the loop</h2>
+          <p class="case-meta">Machine Learning &middot; Client work</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/projects/retail-product-matching.svg" alt="Diagram: new product, exception registry, matching, confidence, accept, review, new product">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Problem</h3>
+          <p>A retail client needed new product descriptions matched to an existing catalogue, incrementally, as new data arrived.</p>
+          <h3 class="h3">Constraints</h3>
+          <p>Descriptions are messy and inconsistent. LLM calls cost money. A wrong match corrupts the catalogue, so uncertain matches need a person.</p>
+          <h3 class="h3">What I built</h3>
+          <p>An incremental matching pipeline. An exception registry records known cases so they skip the LLM, which cut OpenAI API calls by 55%, from 4,500 to 2,000.</p>
+          <p>Confidence-score thresholds sort every match into accept, review or new product. Reviewers pick from a top-5 list instead of judging a single guess.</p>
+          <h3 class="h3">What was measured</h3>
+          <p>92.3% rank-1 and 97.1% rank-3 accuracy. When a reviewer picks from a list, top-k is the number that matters.</p>
+          <h3 class="h3">What I took from it</h3>
+          <p>Reviewers were faster choosing from a short list than checking a single guess. Decide the metric before you build: rank-1 or rank-k.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

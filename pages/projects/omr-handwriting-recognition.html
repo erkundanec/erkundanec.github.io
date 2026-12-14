@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reading bubbles and handwritten fields from exam sheets, with a review flag on every low-confidence field.">
+  <meta name="author" content="Kundan Kumar">
+  <title>OMR and handwriting recognition | Kundan Kumar</title>
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">OMR and handwriting recognition</h2>
+          <p class="case-meta">Document AI &middot; Client work</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/projects/omr-handwriting-recognition.svg" alt="Diagram: scanned, bubble detection, field strips, confidence, results, review flag">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Problem</h3>
+          <p>An examination body needed marked bubbles and handwritten fields, such as roll numbers, read from scanned answer sheets.</p>
+          <h3 class="h3">Constraints</h3>
+          <p>A roll number is several digits long, so one wrong digit makes the whole field wrong. The results go into exam records, so mistakes have to be caught before they are used.</p>
+          <h3 class="h3">What I built</h3>
+          <p>An end-to-end application with a PyQt6 interface. OpenCV finds and reads the bubbles. A deep neural network reads the handwritten fields.</p>
+          <p>Every low-confidence field gets a review flag, so a person sees exactly the fields that need checking. Human review is part of the architecture, not a fallback.</p>
+          <h3 class="h3">What was measured</h3>
+          <p>Over 99% accuracy on bubble detection and 97% on handwritten text recognition.</p>
+          <h3 class="h3">What changed along the way</h3>
+          <p>The first handwriting model read one box per character. Moving to a recogniser that reads the whole strip of a field at once roughly doubled the number of fields that came out fully correct.</p>
+          <p>I also tried a vision LLM, TrOCR and an ensemble voter. At similar accuracy, a small PaddleOCR model won on speed.</p>
+          <h3 class="h3">What I would do differently</h3>
+          <p>Measure whole-field accuracy from the first day. Per-character accuracy looks better and says less about what the user gets.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

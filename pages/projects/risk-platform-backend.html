@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The API, database connections and path to production for a risk platform where the LLM never computes a number.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Backend for an LLM risk platform | Kundan Kumar</title>
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Backend for an LLM risk platform</h2>
+          <p class="case-meta">LLM Systems &middot; Client work</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/projects/risk-platform-backend.svg" alt="Diagram: front end, llm assistant, backend api, database, risk simulator, github actions">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Problem</h3>
+          <p>A lender&#x27;s risk platform had two rules: a deterministic simulator produces every number, and an LLM assistant answers questions only by calling typed, schema-validated tools. The simulator and the tools were built by others, as separate modules in separate repositories. They needed a backend, the code that joins them into one platform, and a way into production.</p>
+          <h3 class="h3">Constraints</h3>
+          <p>Numbers must be reproducible, so the assistant never computes them; it reaches the platform only through the tools. Several repositories had to ship as one system.</p>
+          <h3 class="h3">What I built</h3>
+          <p>The whole backend: the API that the front end and the assistant&#x27;s tools call, and the database connections behind it.</p>
+          <p>All the integration code that joins the modules from different repositories into one platform.</p>
+          <p>GitHub integration across the repositories, Docker images built in GitHub Actions, deployment to Microsoft Azure, and running the platform in production.</p>
+          <h3 class="h3">What I did not build</h3>
+          <p>The core of the simulator and the tool layer. I built what they run on and the code that connects them.</p>
+          <h3 class="h3">What I took from it</h3>
+          <p>Keeping the LLM out of the number path made the backend simpler: the assistant is one more client of the API, held to the same contract as the front end.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

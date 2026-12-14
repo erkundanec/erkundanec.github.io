@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An automated pipeline that builds a supply-chain knowledge graph where every claim is tied to a span in its source.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Knowledge graph with evidence spans | Kundan Kumar</title>
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Knowledge graph with evidence spans</h2>
+          <p class="case-meta">Knowledge Graphs &middot; Client work</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/projects/knowledge-graph-evidence-spans.svg" alt="Diagram: sources, extractor, span check, verifier, graph, rejected">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Problem</h3>
+          <p>A lender wanted to ask how events such as a drought or a supply disruption reach its borrowers, and to see the evidence behind every answer. That needs a supply-chain knowledge graph that can be audited and extended as new crops, regions and sources are added.</p>
+          <h3 class="h3">Constraints</h3>
+          <p>Every fact has to be traceable to the text it came from. A wrong link is worse than a missing one: a wrong merge sends risk to the wrong borrower. The graph has to grow without a rebuild.</p>
+          <h3 class="h3">What I built</h3>
+          <p>A knowledge graph automation pipeline. An extractor reads news and documents and proposes claims: entities, relations and the exact text that supports them, with character offsets into the source.</p>
+          <p>Each claim then passes two gates. A span check rejects any claim whose quoted text is not found at the stated offsets. A separate verifier model checks the claim against the source text. It never sees the extractor&#x27;s confidence, so it cannot simply agree with it. Three routing thresholds (0.90, 0.65 and 0.20) decide whether a claim is accepted, verified or rejected, and they carry the label &quot;not calibrated&quot; until a labelled set says otherwise.</p>
+          <p>Entity resolution is biased against merging, because a wrong merge costs more than a missed one.</p>
+          <h3 class="h3">What was measured</h3>
+          <p>Question answering on 19 gold questions: 10 the system should answer with citations and 9 it should refuse. Answers and refusals are scored separately, because an average hides a system that refuses everything.</p>
+          <h3 class="h3">What went wrong</h3>
+          <p>An early bug made the verifier reject 18,582 of 18,582 claims. Nothing reached the graph, which is what a gate should do when its input is broken.</p>
+          <p>A Latin species name and its common name once became two nodes. The fix was identity patterns in the ontology, not a looser matching threshold.</p>
+          <h3 class="h3">What I would do differently</h3>
+          <p>Build the labelled set earlier, so the routing thresholds can be calibrated instead of guessed.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

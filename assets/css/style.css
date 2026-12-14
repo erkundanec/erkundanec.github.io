@@ -2211,3 +2211,42 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 
 
+
+/**
+ * case-study pages (pages/projects/)
+ */
+
+.projects-subtitle { margin: 10px 0 20px; }
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--orange-yellow-crayola);
+  font-size: var(--fs-6);
+  margin-bottom: 15px;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.case-meta {
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  margin-top: -10px;
+}
+
+.case-figure {
+  margin: 25px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--jet);
+}
+
+.case-figure img { width: 100%; display: block; }
+
+.case-text .h3 {
+  color: var(--white-2);
+  margin: 25px 0 10px;
+}
+
+.case-text { max-width: 760px; }

@@ -107,27 +107,28 @@ function initializeNavigation() {
  */
 document.addEventListener('DOMContentLoaded', async () => {
   try {
+    // Detail pages only have a sidebar container, so load just the containers present
+    const present = name => document.getElementById(`${name}-container`);
+
     // Load sidebar and navbar first
-    await Promise.all([
-      loadComponent('sidebar-container', './components/sidebar.html'),
-      loadComponent('navbar-container', './components/navbar.html')
-    ]);
-    
+    await Promise.all(['sidebar', 'navbar']
+      .filter(present)
+      .map(name => loadComponent(`${name}-container`, `./components/${name}.html`)));
+
     // Initialize sidebar functionality after loading
     initializeSidebar();
-    
+
     // Load other components in parallel for better performance
-    // Detail pages only have a sidebar container, so load just what is present
     const sections = ['about', 'resume', 'project', 'content', 'blog', 'contact'];
     await Promise.all(sections
-      .filter(name => document.getElementById(`${name}-container`))
+      .filter(present)
       .map(name => loadComponent(`${name}-container`, `./components/${name}.html`)));
-    
-    // Initialize navigation after all components are loaded
-    initializeNavigation();
-    
-    // Show the section named in the URL hash (e.g. index.html#project), else About
-    if (document.querySelector('[data-nav-link]')) {
+
+    if (present('navbar')) {
+      // Initialize navigation after all components are loaded
+      initializeNavigation();
+
+      // Show the section named in the URL hash (e.g. index.html#project), else About
       const requested = decodeURIComponent(location.hash.slice(1)).toLowerCase();
       if (!requested || !showPage(requested)) showPage('about');
     }

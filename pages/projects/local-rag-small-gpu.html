@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A 3B model answering engineering questions with citations, held in place by guardrails rather than prompts.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Local RAG on a 4 GB laptop GPU | Kundan Kumar</title>
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Local RAG on a 4 GB laptop GPU</h2>
+          <p class="case-meta">LLM Systems &middot; Personal project</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/projects/local-rag-small-gpu.svg" alt="Diagram: question, router, declined, hybrid retrieval, relevance gate, 3b model">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Problem</h3>
+          <p>A personal project: how far can a small model on a laptop GPU go at answering engineering questions from a document set, with citations to the page?</p>
+          <h3 class="h3">Constraints</h3>
+          <p>4 GB of GPU memory, a 3B model and a short context window. Every answer has to cite its pages, and the model should say no to questions the documents cannot answer.</p>
+          <h3 class="h3">What I built</h3>
+          <p>Hybrid retrieval, dense and lexical, fused by rank rather than by score, because the two scores live on different scales. Chunks never cross a page boundary, because citation precision is a chunking decision.</p>
+          <p>A relevance gate drops weak passages, a hard context budget caps what reaches the model, and a router declines questions outside the document set. The prompt asks; the guardrail enforces.</p>
+          <h3 class="h3">What was measured</h3>
+          <p>Trimming the context cut prompt tokens by 40 to 47% with identical outputs, without changing the model.</p>
+          <h3 class="h3">What went wrong</h3>
+          <p>A reranker showed no gain on my first eval set. On hard queries it helped; the eval set was too easy to show it.</p>
+          <h3 class="h3">What I would do differently</h3>
+          <p>Build the hard eval set first, before judging any component.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

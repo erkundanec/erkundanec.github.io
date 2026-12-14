@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: scanned, bubble detection, field strips, confidence, results, review flag">
+<rect width="800" height="450" fill="#1f1f21"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a4a4d"/></marker></defs>
+<line x1="169" y1="189" x2="210" y2="169" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="169" y1="261" x2="210" y2="281" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="374" y1="320" x2="421" y2="320" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="374" y1="136" x2="611" y2="154" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="546" y1="281" x2="644" y2="199" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<text x="595" y="233" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">high</text>
+<line x1="579" y1="345" x2="611" y2="355" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<text x="595" y="343" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">low</text>
+<line x1="690" y1="346" x2="690" y2="199" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<rect x="25" y="190" width="140" height="70" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="95" y="221" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Scanned</text>
+<text x="95" y="241" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">exam sheet</text>
+<rect x="210" y="95" width="160" height="70" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
+<text x="290" y="126" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Bubble detection</text>
+<text x="290" y="146" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">OpenCV</text>
+<rect x="210" y="285" width="160" height="70" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
+<text x="290" y="316" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Field strips</text>
+<text x="290" y="336" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">strip recogniser</text>
+<rect x="425" y="285" width="150" height="70" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
+<text x="500" y="316" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Confidence</text>
+<text x="500" y="336" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">check</text>
+<rect x="615" y="125" width="150" height="70" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="690" y="166" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Results</text>
+<rect x="615" y="350" width="150" height="60" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="690" y="376" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Review flag</text>
+<text x="690" y="396" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">for a person</text>
+</svg>
