@@ -1085,6 +1085,12 @@ border-radius: 20px;
   margin-bottom: 12px;
 }
 
+.skill-card-header .h4 {
+  font-size: var(--fs-5);
+  font-weight: var(--fw-500);
+  text-transform: none;
+}
+
 .skill-card-header ion-icon {
   flex-shrink: 0;
   font-size: 22px;
