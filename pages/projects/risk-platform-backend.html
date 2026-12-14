@@ -3,88 +3,16 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The backend, integration code and daily Prefect orchestration, from scheduled ingestion to end-to-end verification, for an AI-based financial risk platform.">
-  <meta name="author" content="Kundan Kumar">
-  <title>Backend and pipeline orchestration for an AI risk platform | Kundan Kumar</title>
-  <link rel="canonical" href="https://erkundanec.github.io/pages/projects/risk-platform-backend.html">
-
-  <!-- link previews (LinkedIn, X, Slack) -->
-  <meta property="og:type" content="article">
-  <meta property="og:title" content="Backend and pipeline orchestration for an AI risk platform | Kundan Kumar">
-  <meta property="og:description" content="The backend, integration code and daily Prefect orchestration, from scheduled ingestion to end-to-end verification, for an AI-based financial risk platform.">
-  <meta property="og:url" content="https://erkundanec.github.io/pages/projects/risk-platform-backend.html">
-  <meta property="og:image" content="https://erkundanec.github.io/assets/images/projects/risk-platform-backend-og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Backend and pipeline orchestration for an AI risk platform | Kundan Kumar">
-  <meta name="twitter:description" content="The backend, integration code and daily Prefect orchestration, from scheduled ingestion to end-to-end verification, for an AI-based financial risk platform.">
-  <meta name="twitter:image" content="https://erkundanec.github.io/assets/images/projects/risk-platform-backend-og.png">
-
-  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <link rel="stylesheet" href="../../assets/css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <script src="../../assets/js/loader.js"></script>
+  <meta name="robots" content="noindex">
+  <title>AI platform backend and orchestration | Kundan Kumar</title>
+  <!-- this page moved; forward old links to the new address -->
+  <link rel="canonical" href="https://erkundanec.github.io/pages/projects/ai-platform-backend.html">
+  <meta http-equiv="refresh" content="0; url=ai-platform-backend.html">
+  <script>location.replace('ai-platform-backend.html' + location.hash);</script>
 </head>
 
-<body data-base="../../" data-section="project">
-  <main>
-    <aside class="sidebar" data-sidebar>
-      <div id="sidebar-container"></div>
-    </aside>
-
-    <div class="main-content">
-      <nav class="navbar" data-navbar>
-        <div id="navbar-container"></div>
-      </nav>
-
-      <article class="case-study active">
-        <header>
-          <a href="../../index.html#project" class="back-link">
-            <ion-icon name="arrow-back-outline"></ion-icon>
-            <span>All projects</span>
-          </a>
-          <h2 class="h2 article-title">Backend and pipeline orchestration for an AI risk platform</h2>
-          <p class="case-meta">LLM Systems &middot; In production</p>
-        </header>
-
-        <figure class="case-figure">
-          <img src="../../assets/images/projects/risk-platform-backend.svg" alt="Diagram: a daily schedule starts ingestion; events then trigger filtering, analysis and verification in turn. Analysis reads the knowledge graph and writes to the database; verification sends a Slack alert on any failure; task results are cached so retries reuse finished work">
-        </figure>
-
-        <section class="about-text case-text">
-          <h3 class="h3">Problem</h3>
-          <p>A financial risk platform with an LLM assistant was built as separate modules, by different people, in separate repositories. It needed a backend to run on, the code that joins the modules into one platform, and a way into production.</p>
-          <h3 class="h3">Constraints</h3>
-          <p>Several repositories and teams had to ship as one system, and the platform had to run reliably in production.</p>
-          <h3 class="h3">What I built</h3>
-          <p>The whole backend: the API that the front end and the assistant call, and the database connections behind it.</p>
-          <p>All the integration code that joins the modules from different repositories into one platform.</p>
-          <p>GitHub integration across the repositories, Docker images built in GitHub Actions, deployment to Microsoft Azure, and running the platform in production.</p>
-          <figure class="case-figure">
-            <img src="../../assets/images/projects/risk-platform-backend-architecture.svg" alt="Diagram: the front end and the LLM assistant call the backend API I built, which connects the database and the platform modules and is deployed with GitHub Actions and Docker to Azure">
-          </figure>
-          <h3 class="h3">Daily pipeline orchestration</h3>
-          <p>I built the orchestration that keeps the platform&#x27;s data current, using Prefect. It is four flows, each deployed separately. Ingestion runs on a daily schedule; when it finishes, an event triggers relevance filtering; when filtering finishes, another event triggers the analysis flow; and when analysis completes, a verification flow checks the whole run.</p>
-          <p>Ingestion downloads, de-duplicates and embeds the news. Filtering keeps what is relevant and ingests it. The analysis flow runs about fifteen tasks, in parallel wherever they do not depend on each other. It reads from the knowledge graph to link findings to the right entities and writes its results to the database. The knowledge graph itself is maintained by a separate pipeline.</p>
-          <p>Task results are persisted and cached by their inputs. When a flow is retried, tasks that already finished load their saved results instead of running again, so only the failed task and the ones after it rerun, and slow or costly steps are not repeated. Each flow can also be retried on its own, so a failure late in the chain does not mean starting from ingestion.</p>
-          <p>The verification flow is the end-to-end check. It checks the health of every stage, confirms the expected outputs actually landed, and runs a synthetic test case with a known expected result through the platform. If any flow or task fails along the way, a Slack message goes out straight away, so a broken step is noticed the same morning rather than by a user.</p>
-          <h3 class="h3">What I did not build</h3>
-          <p>The platform&#x27;s analytical modules and the assistant itself. I built what they run on and the code that connects them.</p>
-          <h3 class="h3">What I took from it</h3>
-          <p>Most of the work of getting an AI system into production is ordinary backend work: clear contracts between modules, reliable database connections, and a build and deploy that runs the same way every time.</p>
-        </section>
-      </article>
-    </div>
-  </main>
-
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<body>
+  <p>This page has moved to <a href="ai-platform-backend.html">AI platform backend and orchestration</a>.</p>
 </body>
 
 </html>
