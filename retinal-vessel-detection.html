@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kundan's Portfolio</title>
+  <title>Retinal Vessel Detection | Kundan Kumar</title>
 
   <!--
     - favicon
@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="./assets/js/loader.js"></script>
 </head>
 
 <body>
@@ -44,131 +45,7 @@
     -->
 
     <aside class="sidebar" data-sidebar>
-
-      <div class="sidebar-info">
-
-        <figure class="avatar-box">
-          <img src="./assets/images/profile-pic.png" alt="Kundan Kumar" width="80">
-        </figure>
-
-        <div class="info-content">
-          <h1 class="name" title="Kundan Kumar">Kundan Kumar</h1>
-          <p class="title_1">Ph.D., IIT Kharagpur</p>
-          <p class="title_2">Data Scientist at DCG Data-Core Systems (India) Pvt. Ltd.</p>
-        </div>
-
-        <button class="info_more-btn" data-sidebar-btn>
-          <span>Show Contacts</span>
-
-          <ion-icon name="chevron-down"></ion-icon>
-        </button>
-
-      </div>
-
-      <div class="sidebar-info_more">
-
-        <div class="separator"></div>
-
-        <ul class="social-list">
-
-          <li class="social-item">
-            <a href="https://github.com/erkundanec" target="_blank" class="social-link">
-              <ion-icon name="logo-github"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://twitter.com/MrGoldie10" target="_blank" class="social-link">
-              <ion-icon name="logo-twitter"></ion-icon>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://www.linkedin.com/in/erkundanec/" target="_blank" class="social-link">
-              <ion-icon name="logo-linkedin"></ion-icon>
-
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://scholar.google.com/citations?user=AiFRaIkAAAAJ&hl=en" target="_blank" class="social-link">
-              <i class="fa fa-graduation-cap" aria-hidden="true"></i>
-            </a>
-          </li>
-
-          <li class="social-item">
-            <a href="https://kundan-reads.readthedocs.io/en/latest/" target="_blank" class="social-link">
-              <i class="fa fa-rss-square" aria-hidden="true"></i>
-            </a>
-          </li>
-
-        </ul>
-
-        <div class="separator"></div>
-
-        <ul class="contacts-list">
-                    <!-- <time datetime="1982-06-23">June 23, 1982</time> -->
-                    <li class="contact-item">
-
-                      <div class="icon-box">
-                        <ion-icon name="download-outline"></ion-icon>
-                      </div>
-          
-                      <div class="contact-info">
-                        <p class="contact-title">Resume</p>
-                        <a href="https://drive.google.com/file/d/1_X4I18t5jRaBYukRBjpOpdneknDFlJeF/view?usp=sharing"
-                          class="contact-link">Download</a>
-          
-                      </div>
-          
-                    </li>
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="mail-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Email</p>
-
-              <a href="mailto:erkundanec@gmail.com" class="contact-link">erkundanec@gmail.com</a>
-            </div>
-
-          </li>
-
-          <!-- <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="phone-portrait-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Phone</p>
-
-              <a href="tel:+919635322647" class="contact-link">+91 9635322647</a>
-            </div>
-
-          </li> -->
-
-          <li class="contact-item">
-
-            <div class="icon-box">
-              <ion-icon name="location-outline"></ion-icon>
-            </div>
-
-            <div class="contact-info">
-              <p class="contact-title">Location</p>
-
-              <address>India</address>
-            </div>
-
-          </li>
-
-        </ul>
-
-      </div>
-
+      <div id="sidebar-container"></div>
     </aside>
 
 
@@ -176,7 +53,7 @@
     <div class="main-content">
       <article class="about  active" data-page="about">
         <!-- <li class="social-item-home">
-          <a href="index.html" class="social-link">
+          <a href="./index.html#project" class="social-link">
             <i class="fa fa-home" aria-hidden="true"></i>
           </a>
         </li> -->
@@ -188,7 +65,7 @@
         <div class="title-wrapper">
           <h2 class="h2 ">Retinal Vessel Detection</h2>
           <li class="social-item-home">
-            <a href="index.html" class="social-link">
+            <a href="./index.html#project" class="social-link">
               <div class="icon-box">
                 <ion-icon name="home"></ion-icon>
               </div>
@@ -198,14 +75,20 @@
         </section>
         <section class="about-text">
           <figure class="project-img">
-          <img src="./assets/images/Retinal_Seg.png" alt="finance" loading="lazy">
+          <img src="./assets/images/Retinal_Seg.png" alt="Retinal Vessel Detection" loading="lazy">
         </figure>
          
           <p>
-            Always eager to expand his knowledge base, Kundan seeks challenging roles that prioritize innovation,
-            emphasizing machine learning, time-series data analysis, and statistical data mining. He is enthusiastic
-            about contributing his expertise to a dynamic team, driving data-driven decision-making and optimizing
-            strategies to propel the company's success.
+            Segmenting blood vessels in retinal fundus images, a step in screening for diabetic retinopathy. Over
+            several papers we compared classical filters with deep learning: morphological preprocessing with 2D
+            Gabor wavelets, modified multiscale MF-FDOG filters, top-hat transformation, and a U-Net whose
+            preprocessing and scale were tuned for thin vessels.
+          </p>
+          <p>
+            Published in <a href="https://doi.org/10.1007/978-981-15-1081-6_35" target="_blank" class="paper-link">ICACIE 2018 (Springer)</a>,
+            <a href="https://doi.org/10.1109/ICAML48257.2019.00024" target="_blank" class="paper-link">ICAML 2019 (IEEE)</a>, and as preprints on
+            <a href="https://doi.org/10.48550/arXiv.2203.10005" target="_blank" class="paper-link">top-hat transformation</a> and
+            <a href="https://doi.org/10.48550/arXiv.2203.10014" target="_blank" class="paper-link">U-Net scaling</a>.
           </p>
         </section>
 
