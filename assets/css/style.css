@@ -1050,6 +1050,61 @@ border-radius: 20px;
   box-shadow: var(--shadow-1);
 }
 
+/* Skills section: one card per area, two columns on wider screens */
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.skill-card {
+  position: relative;
+  background: var(--border-gradient-onyx);
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  z-index: 1;
+}
+
+.skill-card::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.skill-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.skill-card-header ion-icon {
+  flex-shrink: 0;
+  font-size: 22px;
+  color: var(--orange-yellow-crayola);
+  --ionicon-stroke-width: 32px;
+}
+
+.skill-card .skill-tags { margin-top: 0; }
+
+.skill-card .skill-tags li {
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .skill-grid { grid-template-columns: 1fr 1fr; }
+
+  /* an odd last card takes the full row instead of leaving a gap */
+  .skill-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
 .publications-note { margin-bottom: 20px; }
 
 
