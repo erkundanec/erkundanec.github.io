@@ -1,27 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: front end, llm assistant, backend api, database, platform, github actions">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Diagram: a daily schedule starts ingestion; events then trigger filtering, analysis and verification in turn. Analysis reads the knowledge graph and writes to the database; verification sends a Slack alert on any failure; task results are cached so retries reuse finished work">
 <rect width="800" height="450" fill="#1f1f21"/>
 <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a4a4d"/></marker></defs>
-<line x1="174" y1="145" x2="281" y2="180" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
-<line x1="179" y1="274" x2="281" y2="240" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
-<line x1="459" y1="176" x2="551" y2="140" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
-<line x1="459" y1="217" x2="551" y2="224" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
-<line x1="450" y1="259" x2="567" y2="331" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
-<text x="508" y="288" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">deploy</text>
-<rect x="30" y="90" width="140" height="60" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
-<text x="100" y="126" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Front end</text>
-<rect x="25" y="270" width="150" height="60" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
-<text x="100" y="306" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">LLM assistant</text>
-<rect x="285" y="165" width="170" height="90" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
-<text x="370" y="196" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Backend API</text>
-<text x="370" y="216" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">integration code</text>
-<text x="370" y="236" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">I built this</text>
-<rect x="555" y="80" width="150" height="60" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
-<text x="630" y="106" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Database</text>
-<text x="630" y="126" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">connections</text>
-<rect x="555" y="200" width="150" height="60" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
-<text x="630" y="226" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Platform</text>
-<text x="630" y="246" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">modules</text>
-<rect x="535" y="335" width="190" height="70" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
-<text x="630" y="366" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">GitHub Actions</text>
-<text x="630" y="386" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Docker to Azure</text>
+<line x1="100" y1="99" x2="100" y2="166" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<line x1="179" y1="225" x2="221" y2="225" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<text x="200" y="218" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">event</text>
+<line x1="379" y1="225" x2="421" y2="225" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<text x="400" y="218" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">event</text>
+<line x1="579" y1="225" x2="621" y2="225" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<text x="600" y="218" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">event</text>
+<line x1="340" y1="361" x2="431" y2="284" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<text x="385" y="316" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">reads</text>
+<line x1="500" y1="284" x2="500" y2="366" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<text x="500" y="318" fill="#d6d6d6" font-size="12" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif" opacity="0.8">writes</text>
+<line x1="700" y1="284" x2="700" y2="361" stroke="#4a4a4d" stroke-width="2" marker-end="url(#a)"/>
+<rect x="25" y="45" width="150" height="50" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="100" y="76" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Daily schedule</text>
+<rect x="410" y="40" width="300" height="60" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="560" y="66" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Task result cache, all flows</text>
+<text x="560" y="86" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">retries reuse finished work</text>
+<rect x="25" y="170" width="150" height="110" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
+<text x="100" y="201" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Ingestion</text>
+<text x="100" y="221" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">download</text>
+<text x="100" y="241" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">de-duplicate</text>
+<text x="100" y="261" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">embed</text>
+<rect x="225" y="170" width="150" height="110" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
+<text x="300" y="201" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Filtering</text>
+<text x="300" y="221" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">search</text>
+<text x="300" y="241" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">relevance</text>
+<text x="300" y="261" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">ingest</text>
+<rect x="425" y="170" width="150" height="110" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
+<text x="500" y="201" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Analysis</text>
+<text x="500" y="221" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">~15 tasks</text>
+<text x="500" y="241" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">parallel where</text>
+<text x="500" y="261" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">independent</text>
+<rect x="625" y="170" width="150" height="110" rx="12" fill="#2b2b2d" stroke="#ffd970" stroke-width="2"/>
+<text x="700" y="201" fill="#ffd970" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Verification</text>
+<text x="700" y="221" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">health checks</text>
+<text x="700" y="241" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">outputs landed</text>
+<text x="700" y="261" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">synthetic test</text>
+<rect x="205" y="365" width="190" height="60" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="300" y="391" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Knowledge graph</text>
+<text x="300" y="411" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">maintained separately</text>
+<rect x="435" y="370" width="130" height="50" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="500" y="401" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Database</text>
+<rect x="625" y="365" width="150" height="60" rx="12" fill="#2b2b2d" stroke="#4a4a4d" stroke-width="1.5"/>
+<text x="700" y="391" fill="#d6d6d6" font-size="17" font-weight="500" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">Slack alert</text>
+<text x="700" y="411" fill="#d6d6d6" font-size="13" font-weight="300" text-anchor="middle" font-family="Poppins, 'Segoe UI', Arial, sans-serif">on any failure</text>
 </svg>

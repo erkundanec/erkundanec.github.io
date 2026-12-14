@@ -4,9 +4,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="The backend, integration code and path to production for an AI-based financial risk platform.">
+  <meta name="description" content="The backend, integration code and daily Prefect orchestration, from scheduled ingestion to end-to-end verification, for an AI-based financial risk platform.">
   <meta name="author" content="Kundan Kumar">
-  <title>Backend for an LLM risk platform | Kundan Kumar</title>
+  <title>Backend and pipeline orchestration for an AI risk platform | Kundan Kumar</title>
 
   <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
@@ -31,12 +31,12 @@
             <ion-icon name="arrow-back-outline"></ion-icon>
             <span>All projects</span>
           </a>
-          <h2 class="h2 article-title">Backend for an LLM risk platform</h2>
-          <p class="case-meta">LLM Systems &middot; Client work</p>
+          <h2 class="h2 article-title">Backend and pipeline orchestration for an AI risk platform</h2>
+          <p class="case-meta">LLM Systems &middot; Client work, in production</p>
         </header>
 
         <figure class="case-figure">
-          <img src="../../assets/images/projects/risk-platform-backend.svg" alt="Diagram: front end, llm assistant, backend api, database, platform, github actions">
+          <img src="../../assets/images/projects/risk-platform-backend.svg" alt="Diagram: a daily schedule starts ingestion; events then trigger filtering, analysis and verification in turn. Analysis reads the knowledge graph and writes to the database; verification sends a Slack alert on any failure; task results are cached so retries reuse finished work">
         </figure>
 
         <section class="about-text case-text">
@@ -48,14 +48,14 @@
           <p>The whole backend: the API that the front end and the assistant call, and the database connections behind it.</p>
           <p>All the integration code that joins the modules from different repositories into one platform.</p>
           <p>GitHub integration across the repositories, Docker images built in GitHub Actions, deployment to Microsoft Azure, and running the platform in production.</p>
+          <figure class="case-figure">
+            <img src="../../assets/images/projects/risk-platform-backend-architecture.svg" alt="Diagram: the front end and the LLM assistant call the backend API I built, which connects the database and the platform modules and is deployed with GitHub Actions and Docker to Azure">
+          </figure>
           <h3 class="h3">Daily pipeline orchestration</h3>
           <p>I built the orchestration that keeps the platform&#x27;s data current, using Prefect. It is four flows, each deployed separately. Ingestion runs on a daily schedule; when it finishes, an event triggers relevance filtering; when filtering finishes, another event triggers the analysis flow; and when analysis completes, a verification flow checks the whole run.</p>
           <p>Ingestion downloads, de-duplicates and embeds the news. Filtering keeps what is relevant and ingests it. The analysis flow runs about fifteen tasks, in parallel wherever they do not depend on each other. It reads from the knowledge graph to link findings to the right entities and writes its results to the database. The knowledge graph itself is maintained by a separate pipeline.</p>
           <p>Task results are persisted and cached by their inputs. When a flow is retried, tasks that already finished load their saved results instead of running again, so only the failed task and the ones after it rerun, and slow or costly steps are not repeated. Each flow can also be retried on its own, so a failure late in the chain does not mean starting from ingestion.</p>
           <p>The verification flow is the end-to-end check. It checks the health of every stage, confirms the expected outputs actually landed, and runs a synthetic test case with a known expected result through the platform. If any flow or task fails along the way, a Slack message goes out straight away, so a broken step is noticed the same morning rather than by a user.</p>
-          <figure class="case-figure">
-            <img src="../../assets/images/projects/risk-platform-backend-pipeline.svg" alt="Diagram: a daily schedule starts ingestion; events then trigger filtering, analysis and verification in turn. Analysis reads the knowledge graph and writes to the database; verification sends a Slack alert on any failure; task results are cached so retries reuse finished work">
-          </figure>
           <h3 class="h3">What I did not build</h3>
           <p>The platform&#x27;s analytical modules and the assistant itself. I built what they run on and the code that connects them.</p>
           <h3 class="h3">What I took from it</h3>
