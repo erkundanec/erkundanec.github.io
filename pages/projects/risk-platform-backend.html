@@ -48,6 +48,13 @@
           <p>The whole backend: the API that the front end and the assistant call, and the database connections behind it.</p>
           <p>All the integration code that joins the modules from different repositories into one platform.</p>
           <p>GitHub integration across the repositories, Docker images built in GitHub Actions, deployment to Microsoft Azure, and running the platform in production.</p>
+          <h3 class="h3">Daily pipeline orchestration</h3>
+          <p>I built the orchestration that keeps the platform&#x27;s data current, using Prefect. It is three flows, each deployed separately. Ingestion runs on a daily schedule; when it finishes, an event triggers relevance filtering; when filtering finishes, another event triggers the analysis flow.</p>
+          <p>Ingestion downloads, de-duplicates and embeds the news. Filtering keeps what is relevant and ingests it. The analysis flow runs about fifteen tasks, in parallel wherever they do not depend on each other. It reads from the knowledge graph to link findings to the right entities and writes its results to the database. The knowledge graph itself is maintained by a separate pipeline.</p>
+          <p>Task results are persisted and cached by their inputs. When a flow is retried, tasks that already finished load their saved results instead of running again, so only the failed task and the ones after it rerun, and slow or costly steps are not repeated. Each flow can also be retried on its own, so a failure late in the chain does not mean starting from ingestion.</p>
+          <figure class="case-figure">
+            <img src="../../assets/images/projects/risk-platform-backend-pipeline.svg" alt="Diagram: daily schedule starts ingestion, an event triggers filtering, another event triggers analysis, which reads the knowledge graph and writes to the database; task results are cached so retries reuse finished work">
+          </figure>
           <h3 class="h3">What I did not build</h3>
           <p>The platform&#x27;s analytical modules and the assistant itself. I built what they run on and the code that connects them.</p>
           <h3 class="h3">What I took from it</h3>

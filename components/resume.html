@@ -96,11 +96,11 @@
         <ul class="dash-list">
           <li>Built a knowledge graph automation pipeline that turns structured and unstructured documents into a knowledge graph, recording a character-offset evidence span in the source for every node and edge, with a light human fact check (in development).</li>
           <li>Added a separate verifier model that checks each claim against the source text and never sees the extractor's confidence.</li>
-          <li>Built the <strong>Prefect</strong> orchestration for a daily news analytics pipeline in production: each day it fetches news, processes it, runs the analytics, links the findings to entities in the knowledge graph and produces insights.</li>
         </ul>
         <p class="role-group">AI platform backend</p>
         <ul class="dash-list">
           <li>Built the backend of an AI-based financial risk platform, including the API, the database connections and all the integration code joining modules from different repositories, and took it to production with GitHub Actions, Docker and Azure.</li>
+          <li>Built the <strong>Prefect</strong> orchestration of the platform's daily news pipeline in production: scheduled ingestion, then event-triggered filtering and analysis that links findings to entities in the knowledge graph, with task results cached so retries reuse finished work.</li>
         </ul>
         <p class="role-group">Document AI</p>
         <ul class="dash-list">
