@@ -2258,3 +2258,11 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 .inline-link:hover { color: var(--light-gray-70); }
+
+/* project headings inside a resume role */
+.role-group {
+  color: var(--white-2);
+  font-size: var(--fs-6);
+  font-weight: var(--fw-500);
+  margin: 12px 0 4px;
+}
