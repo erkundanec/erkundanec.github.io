@@ -142,7 +142,7 @@ All styles in [assets/css/style.css](../assets/css/style.css). Use existing CSS 
 ### Analytics
 
 - Google Tag Manager (GTM-TNQ669G7) snippet in [index.html](../index.html). The Universal Analytics tag was removed (UA stopped collecting data in 2023).
-- Link-preview tags (Open Graph, Twitter card) are in the index.html `<head>`; the image is `assets/images/og-image.png` (1200x630).
+- Link-preview tags (Open Graph, Twitter card) are in the index.html `<head>`; the image is `assets/images/og-profile.png` (1200x630).
 
 ## External Dependencies
 
