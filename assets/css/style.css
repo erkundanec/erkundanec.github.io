@@ -163,6 +163,16 @@ html { overflow-y: scroll; }
   html { overflow-y: auto; scrollbar-gutter: stable; }
 }
 
+/* crossfade between pages instead of a white flash (Chrome, Edge, Safari; others ignore it) */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
+
 body { background: var(--smoky-black); }
 
 

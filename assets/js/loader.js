@@ -8,40 +8,61 @@ function getBasePath() {
 }
 
 /**
- * Loads an HTML component into a specified container element
- * @param {string} elementId - The ID of the container element
- * @param {string} componentPath - The path to the component HTML file, relative to the site root
- * @returns {Promise<boolean>} - Returns true if loaded successfully, false otherwise
+ * Components are kept in localStorage after the first visit, so later pages can show them
+ * in their first frame instead of blinking while they are fetched. The server copy is still
+ * fetched every time and replaces the stored one when it has changed.
  */
-async function loadComponent(elementId, componentPath) {
+const COMPONENT_CACHE_PREFIX = 'component:';
+
+function readCachedComponent(name) {
   try {
-    const container = document.getElementById(elementId);
-    if (!container) {
-      console.error(`Container element with ID "${elementId}" not found`);
-      return false;
-    }
-    
-    const base = getBasePath();
+    return localStorage.getItem(COMPONENT_CACHE_PREFIX + name);
+  } catch (error) {
+    return null;
+  }
+}
+
+function writeCachedComponent(name, html) {
+  try {
+    localStorage.setItem(COMPONENT_CACHE_PREFIX + name, html);
+  } catch (error) {
+    // storage full or blocked: the page still works, it just fetches each time
+  }
+}
+
+/**
+ * Fetches components/<name>.html from the server
+ * @param {string} name - Component name, e.g. "sidebar"
+ * @returns {Promise<string|null>} - The HTML, or null if it could not be loaded
+ */
+async function fetchComponent(name) {
+  try {
     // no-cache: revalidate with the server so updated components show without a hard refresh
-    const res = await fetch(base + componentPath.replace(/^\.\//, ''), { cache: 'no-cache' });
+    const res = await fetch(`${getBasePath()}components/${name}.html`, { cache: 'no-cache' });
     if (!res.ok) {
       throw new Error(`HTTP error! status: ${res.status}`);
     }
-    
-    const html = await res.text();
-    container.innerHTML = html;
-
-    // Components use root-relative "./" links; point them at the root from pages lower down
-    if (base !== './') {
-      container.querySelectorAll('[src^="./"], [href^="./"]').forEach(el => {
-        const attr = el.hasAttribute('src') ? 'src' : 'href';
-        el.setAttribute(attr, base + el.getAttribute(attr).slice(2));
-      });
-    }
-    return true;
+    return await res.text();
   } catch (error) {
-    console.error(`Failed to load component from ${componentPath}:`, error);
-    return false;
+    console.error(`Failed to load component "${name}":`, error);
+    return null;
+  }
+}
+
+/**
+ * Puts component HTML into its <name>-container element
+ */
+function insertComponent(name, html) {
+  const container = document.getElementById(`${name}-container`);
+  container.innerHTML = html;
+
+  // Components use root-relative "./" links; point them at the root from pages lower down
+  const base = getBasePath();
+  if (base !== './') {
+    container.querySelectorAll('[src^="./"], [href^="./"]').forEach(el => {
+      const attr = el.hasAttribute('src') ? 'src' : 'href';
+      el.setAttribute(attr, base + el.getAttribute(attr).slice(2));
+    });
   }
 }
 
@@ -51,9 +72,9 @@ async function loadComponent(elementId, componentPath) {
 function initializeSidebar() {
   const sidebar = document.querySelector("[data-sidebar]");
   const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-  
+
   if (sidebar && sidebarBtn) {
-    sidebarBtn.addEventListener("click", () => { 
+    sidebarBtn.addEventListener("click", () => {
       sidebar.classList.toggle('active');
     });
   } else {
@@ -119,53 +140,67 @@ function initializeDetailNavigation() {
 }
 
 /**
+ * Wires up the components once they are in the DOM. Runs again if fresher
+ * components replace the stored ones, so it only touches the new elements.
+ */
+function initializePage(present) {
+  initializeSidebar();
+
+  if (present('navbar') && present('about')) {
+    // Home page: initialize navigation after all components are loaded
+    initializeNavigation();
+
+    // Show the section named in the URL hash (e.g. index.html#project), else About
+    const requested = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+    if (!requested || !showPage(requested)) showPage('about');
+  } else if (present('navbar')) {
+    // Detail page: the menu opens that section of the home page,
+    // and the section this page belongs to (<body data-section="project">) is highlighted
+    initializeDetailNavigation();
+  }
+
+  // Filters and contact form (script.js)
+  if (typeof initializeInteractions === 'function') initializeInteractions();
+
+  // --- CERTIFICATE SORTING ---
+  const certList = document.querySelector('.cert-list');
+  if (certList) {
+    const certItems = Array.from(certList.children);
+    certItems.sort((a, b) => {
+      const dateA = new Date(a.querySelector('.cert-date')?.getAttribute('datetime') || 0);
+      const dateB = new Date(b.querySelector('.cert-date')?.getAttribute('datetime') || 0);
+      return dateB - dateA;
+    });
+    certItems.forEach(item => certList.appendChild(item));
+  }
+}
+
+/**
  * Main initialization function
  */
 document.addEventListener('DOMContentLoaded', async () => {
   try {
-    // Detail pages only have a sidebar container, so load just the containers present
+    // Detail pages only have sidebar and navbar containers, so load just the containers present
     const present = name => document.getElementById(`${name}-container`);
+    const names = ['sidebar', 'navbar', 'about', 'resume', 'project', 'content', 'blog', 'contact']
+      .filter(present);
 
-    // Load sidebar and navbar first
-    await Promise.all(['sidebar', 'navbar']
-      .filter(present)
-      .map(name => loadComponent(`${name}-container`, `./components/${name}.html`)));
-
-    // Initialize sidebar functionality after loading
-    initializeSidebar();
-
-    // Load other components in parallel for better performance
-    const sections = ['about', 'resume', 'project', 'content', 'blog', 'contact'];
-    await Promise.all(sections
-      .filter(present)
-      .map(name => loadComponent(`${name}-container`, `./components/${name}.html`)));
-
-    if (present('navbar') && present('about')) {
-      // Home page: initialize navigation after all components are loaded
-      initializeNavigation();
-
-      // Show the section named in the URL hash (e.g. index.html#project), else About
-      const requested = decodeURIComponent(location.hash.slice(1)).toLowerCase();
-      if (!requested || !showPage(requested)) showPage('about');
-    } else if (present('navbar')) {
-      // Detail page: the menu opens that section of the home page,
-      // and the section this page belongs to (<body data-section="project">) is highlighted
-      initializeDetailNavigation();
+    // 1. Show the stored copies straight away, if every component has one
+    const stored = names.map(readCachedComponent);
+    const shownFromStore = stored.every(html => html !== null);
+    if (shownFromStore) {
+      names.forEach((name, i) => insertComponent(name, stored[i]));
+      initializePage(present);
     }
 
-    // Filters and contact form (script.js)
-    if (typeof initializeInteractions === 'function') initializeInteractions();
-    
-    // --- CERTIFICATE SORTING ---
-    const certList = document.querySelector('.cert-list');
-    if (certList) {
-      const certItems = Array.from(certList.children);
-      certItems.sort((a, b) => {
-        const dateA = new Date(a.querySelector('.cert-date')?.getAttribute('datetime') || 0);
-        const dateB = new Date(b.querySelector('.cert-date')?.getAttribute('datetime') || 0);
-        return dateB - dateA;
-      });
-      certItems.forEach(item => certList.appendChild(item));
+    // 2. Fetch the server copies; store them, and show them if anything changed
+    const fresh = await Promise.all(names.map(fetchComponent));
+    fresh.forEach((html, i) => { if (html !== null) writeCachedComponent(names[i], html); });
+
+    const changed = fresh.some((html, i) => html !== null && html !== stored[i]);
+    if (!shownFromStore || changed) {
+      names.forEach((name, i) => insertComponent(name, fresh[i] ?? stored[i] ?? ''));
+      initializePage(present);
     }
   } catch (error) {
     console.error('Error during page initialization:', error);
