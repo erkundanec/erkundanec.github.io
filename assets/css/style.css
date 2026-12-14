@@ -1127,7 +1127,43 @@ border-radius: 20px;
   .skill-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
-.publications-note { margin-bottom: 20px; }
+.publications-note {
+  margin: -5px 0 20px 45px;   /* under the heading text, like the lists */
+}
+
+/* papers: title as published, then year, venue and DOI, then authors */
+.pub-title {
+  text-transform: none;
+  line-height: 1.45;
+}
+
+.pub-meta {
+  color: var(--light-gray);
+  font-size: var(--fs-7);
+  font-weight: var(--fw-300);
+  line-height: 1.6;
+  margin-bottom: 2px;
+}
+
+/* the reset makes spans and links blocks; keep the meta line on one line */
+.pub-meta span,
+.pub-meta a { display: inline; }
+
+.pub-meta em { font-style: italic; }
+
+.pub-meta .pub-sep {
+  color: var(--light-gray-70);
+  margin: 0 4px;
+}
+
+.pub-meta .paper-link { font-size: inherit; }
+
+.pub-authors { font-size: var(--fs-7); }
+
+.pub-authors strong {
+  color: var(--white-2);
+  font-weight: var(--fw-500);
+}
 
 
 
@@ -1799,6 +1835,8 @@ textarea.form-input::-webkit-resizer { display: none; }
   .timeline-list { margin-left: 65px; }
 
   .skill-grid { margin-left: 65px; }
+
+  .publications-note { margin-left: 65px; }
 
   .timeline-item:not(:last-child)::before { left: -40px; }
 
