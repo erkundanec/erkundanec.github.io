@@ -2569,3 +2569,46 @@ textarea.form-input::-webkit-resizer { display: none; }
 .only-light { display: none !important; }
 :root[data-theme="light"] .only-light { display: block !important; }
 :root[data-theme="light"] .only-dark { display: none !important; }
+
+/**
+ * certificate cards: a clear edge on every side, the first card not clipped, equal heights
+ */
+
+.cert-list {
+  margin: 0;
+  padding: 6px 2px 30px;
+  align-items: stretch;
+  scroll-padding-inline: 2px;
+}
+
+.cert-list .cert-item {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 290px;
+  min-width: 0;
+  padding: 12px 12px 16px;
+  background: var(--bg-gradient-jet);
+  border: 1px solid var(--jet);
+  border-radius: 14px;
+  box-shadow: var(--shadow-2);
+  scroll-snap-align: start;
+}
+
+.cert-list .cert-item::before { display: none; }
+
+.cert-list .cert-content-box { text-align: left; }
+
+.cert-list .cert-img {
+  min-width: 0;
+  max-width: none;
+  border-radius: 10px;
+  border: 1px solid var(--jet);
+  margin-bottom: 12px;
+}
+
+.cert-list .project-title {
+  text-transform: none;
+  margin: 0 0 6px;
+}
+
+.cert-list .project-category { margin-left: 0; }
