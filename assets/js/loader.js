@@ -21,6 +21,25 @@ function applyTheme(theme) {
 applyTheme(getSavedTheme() ||
   (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
 
+/**
+ * Changes theme with the whole page in step: element transitions (such as the sidebar's
+ * 0.5 s one, meant for opening on phones) are paused, and where supported the page
+ * crossfades as one image.
+ */
+function switchTheme(theme) {
+  const root = document.documentElement;
+  const done = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
+  root.classList.add('theme-switching');
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (document.startViewTransition && !reduceMotion) {
+    document.startViewTransition(() => applyTheme(theme)).finished.finally(done);
+  } else {
+    applyTheme(theme);
+    done();
+  }
+}
+
 function otherTheme() {
   return document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
 }
@@ -46,7 +65,7 @@ function initializeThemeToggle() {
 
   button.addEventListener('click', () => {
     const next = otherTheme();
-    applyTheme(next);
+    switchTheme(next);
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch (error) {

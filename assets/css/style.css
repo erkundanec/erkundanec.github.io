@@ -2559,3 +2559,8 @@ textarea.form-input::-webkit-resizer { display: none; }
     border-radius: 0 15px;
   }
 }
+
+/* while the theme changes, no element runs its own transition, so the page changes in step */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after { transition: none !important; }
