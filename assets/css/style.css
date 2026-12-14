@@ -2592,11 +2592,16 @@ textarea.form-input::-webkit-resizer { display: none; }
   border-radius: 14px;
   box-shadow: var(--shadow-2);
   scroll-snap-align: start;
+  /* contents fill the card; an older rule left them as wide as their text */
+  align-items: stretch;
 }
 
 .cert-list .cert-item::before { display: none; }
 
-.cert-list .cert-content-box { text-align: left; }
+.cert-list .cert-content-box {
+  width: 100%;
+  text-align: left;
+}
 
 .cert-list .cert-img {
   min-width: 0;
