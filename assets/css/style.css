@@ -2283,3 +2283,110 @@ textarea.form-input::-webkit-resizer { display: none; }
   font-weight: var(--fw-500);
   margin: 12px 0 4px;
 }
+
+/* results tables on case-study pages */
+.case-table-wrap { overflow-x: auto; margin: 10px 0 20px; }
+
+.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-7);
+  color: var(--light-gray);
+}
+
+.case-table caption {
+  text-align: left;
+  color: var(--light-gray-70);
+  margin-bottom: 8px;
+}
+
+.case-table th,
+.case-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--jet);
+  white-space: nowrap;
+}
+
+.case-table th { color: var(--white-2); font-weight: var(--fw-500); }
+
+/**
+ * project and teaching cards: a raised panel with a framed image, lifted on hover
+ */
+
+.project-item.active { display: flex; }
+
+.project-item > a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--border-gradient-onyx);
+  border-radius: 16px;
+  padding: 10px 10px 18px;
+  box-shadow: var(--shadow-2);
+  z-index: 1;
+  transition: transform var(--transition-1), box-shadow var(--transition-1);
+}
+
+.project-item > a::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--bg-gradient-jet);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.project-item > a:hover,
+.project-item > a:focus-visible {
+  background: var(--text-gradient-yellow);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-3);
+}
+
+.project-item .project-img {
+  border-radius: 12px;
+  border: 1px solid var(--jet);
+  margin-bottom: 12px;
+}
+
+/* diagrams lose their edges if zoomed hard */
+.project-item > a:hover img { transform: scale(1.04); }
+
+.project-item .project-title {
+  text-transform: none;
+  margin-bottom: 6px;
+}
+
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 10px 10px;
+}
+
+.project-tag {
+  display: inline-block;
+  font-size: 11px;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 20px;
+  color: var(--light-gray);
+  background: var(--onyx);
+  border: 1px solid var(--jet);
+}
+
+.project-tag.status {
+  color: var(--orange-yellow-crayola);
+  border-color: hsla(45, 100%, 72%, 0.4);
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-item > a,
+  .project-item > a:hover { transform: none; }
+}
+
+/* show the focus ring for keyboard users only, not after a mouse click */
+:focus:not(:focus-visible) { outline: none; }

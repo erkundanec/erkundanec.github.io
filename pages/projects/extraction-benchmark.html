@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Encoders, GLiNER and 7 to 8B LLMs on five public entity and relation extraction datasets, all on one 12 GB GPU.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Entity and relation extraction benchmark | Kundan Kumar</title>
+  <link rel="canonical" href="https://erkundanec.github.io/pages/projects/extraction-benchmark.html">
+
+  <!-- link previews (LinkedIn, X, Slack) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Entity and relation extraction benchmark | Kundan Kumar">
+  <meta property="og:description" content="Encoders, GLiNER and 7 to 8B LLMs on five public entity and relation extraction datasets, all on one 12 GB GPU.">
+  <meta property="og:url" content="https://erkundanec.github.io/pages/projects/extraction-benchmark.html">
+  <meta property="og:image" content="https://erkundanec.github.io/assets/images/projects/extraction-benchmark-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Entity and relation extraction benchmark | Kundan Kumar">
+  <meta name="twitter:description" content="Encoders, GLiNER and 7 to 8B LLMs on five public entity and relation extraction datasets, all on one 12 GB GPU.">
+  <meta name="twitter:image" content="https://erkundanec.github.io/assets/images/projects/extraction-benchmark-og.png">
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../" data-section="project">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <nav class="navbar" data-navbar>
+        <div id="navbar-container"></div>
+      </nav>
+
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Entity and relation extraction benchmark</h2>
+          <p class="case-meta">Knowledge Graphs &middot; Research</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/projects/extraction-benchmark.svg" alt="Chart: best F1 on six dataset and task pairs for a fine-tuned small model, a QLoRA-tuned 7B LLM and a prompted 7 to 8B LLM. The fine-tuned small model and the QLoRA LLM are close everywhere; the prompted LLM is far behind.">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Question</h3>
+          <p>To pull entities and relations out of text for a knowledge graph, do you need a large language model, or does a small fine-tuned model do as well? As part of my knowledge graph work I reviewed the literature on entity and relation extraction, then built a reproducible benchmark to answer the question with numbers rather than opinions.</p>
+          <p>I implemented every pipeline myself: fine-tuning the transformer encoders and span models for entities and relations, prompting the LLMs, and fine-tuning Qwen with QLoRA on a single GPU.</p>
+          <h3 class="h3">Setup</h3>
+          <p>Three model families: BERT-family encoders (BERT-large, RoBERTa-large, DeBERTa-v3-large), the GLiNER and GLiREL span models, and instruction-tuned LLMs (Qwen2.5-7B and Llama-3.1-8B, in 4-bit). Every model runs untrained and fine-tuned; the LLMs also run zero-shot and few-shot, and Qwen is fine-tuned with QLoRA.</p>
+          <p>Five public datasets: CoNLL-2003 and SemEval-2010 Task 8 as general references, and three agricultural ones: ORKG Agri-NER (paper titles), AgriNER (36 entity types from research abstracts) and EPOP (plant pest documents from INRAE and the ESV Platform), for both entities and relations.</p>
+          <p>Everything runs on one RTX 3060 with 12 GB. Each run records precision, recall and F1 together with latency, peak GPU memory, training time and estimated cost, in one schema.</p>
+          <h3 class="h3">Method</h3>
+          <p>Models are selected on validation and reported on test. Small datasets use 5-fold cross-validation so every sentence is scored once, and comparisons between models use paired 95% confidence intervals. Where documents repeat across a corpus, F1 on unseen sentences is reported separately.</p>
+          <p>LLM output is projected back onto the original tokens and scored with the same metric as the encoders; an entity string that is not in the sentence counts as missed. A test suite of 126 offline tests runs every pipeline end to end without downloads.</p>
+          <h3 class="h3">Results</h3>
+          <div class="case-table-wrap">
+          <table class="case-table">
+            <caption>Best F1 per approach. Fine-tuned small model is the best encoder, GLiNER or GLiREL; prompted is the best of zero-shot and 5-shot.</caption>
+            <thead><tr><th scope="col">Dataset</th><th scope="col">Fine-tuned small model</th><th scope="col">QLoRA 7B LLM</th><th scope="col">Prompted 7-8B LLM</th></tr></thead>
+            <tbody>
+<tr><td>CoNLL-2003, entities</td><td>0.936 (GLiNER)</td><td>0.932</td><td>0.763</td></tr>
+<tr><td>ORKG Agri-NER, entities</td><td>0.691 (GLiNER)</td><td>0.680</td><td>0.379</td></tr>
+<tr><td>AgriNER, entities</td><td>0.532 (GLiNER)</td><td>0.473</td><td>0.387</td></tr>
+<tr><td>EPOP, entities</td><td>0.830 (GLiNER)</td><td>0.832</td><td>0.502</td></tr>
+<tr><td>SemEval-2010, relations</td><td>0.896 (RoBERTa, DeBERTa)</td><td>0.904</td><td>0.390</td></tr>
+<tr><td>EPOP, relations</td><td>0.815 (DeBERTa)</td><td>0.766</td><td>0.607</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <p>Fine-tuning matters more than model size. Prompted LLMs trail the best fine-tuned model on every dataset, by 15 to 51 points.</p>
+          <p>For entities, a fine-tuned GLiNER matches or beats Qwen with QLoRA: clearly ahead on AgriNER (paired 95% interval +0.025 to +0.089), statistically tied on ORKG Agri-NER, and level on CoNLL-2003 and EPOP. On ORKG Agri-NER it trained 16 times faster and ran about 230 times faster.</p>
+          <p>For relations the picture is mixed: QLoRA leads on SemEval-2010 by under a point, while fine-tuned encoders lead on EPOP.</p>
+          <p>Speed separates them most: encoders and GLiNER take 1 to 11 milliseconds per sentence, the 4-bit LLMs 0.6 to 4.4 seconds.</p>
+          <h3 class="h3">What I took from it</h3>
+          <p>For extraction at volume, a fine-tuned small model is the default. An LLM has to earn its place on that data, at hundreds of times the cost per sentence.</p>
+          <h3 class="h3">Next step</h3>
+          <p>Building a domain dataset of our own for fine-tuning. Running an LLM over every document is too costly to scale a knowledge graph, and these results show a fine-tuned small model can do the extraction at a fraction of the cost, once it has annotated examples from the domain to learn from.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
