@@ -2250,3 +2250,11 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 .case-text { max-width: 760px; }
+
+/* links inside running text (the reset makes every <a> a block) */
+.inline-link {
+  display: inline;
+  color: #00BFFF;
+}
+
+.inline-link:hover { color: var(--light-gray-70); }

@@ -8,8 +8,7 @@ This is a **component-based single-page portfolio website** using vanilla JavaSc
 
 - **Main Entry**: [index.html](../index.html) serves as a minimal shell with empty container divs
 - **Component Loading**: [assets/js/loader.js](../assets/js/loader.js) dynamically fetches and injects HTML components at runtime
-- **Event Management**: [assets/js/script.js](../assets/js/script.js) handles all interactive behaviors (navigation, filtering, modals)
-- **Legacy Reference**: `index_backup.html` contains the original monolithic structure (preserved for reference)
+- **Event Management**: [assets/js/script.js](../assets/js/script.js) defines `initializeInteractions()` (category filters, contact form validation); loader.js calls it after the components are in the DOM. Sidebar toggle and page navigation live in loader.js.
 
 ### Component System
 
@@ -25,9 +24,9 @@ await loadComponent("resume-container", "./components/resume.html");
 
 - `sidebar.html` - Profile info, social links, contact details
 - `navbar.html` - Main navigation buttons
-- `about.html`, `resume.html`, `project.html`, `content.html`, `blog.html`, `contact.html` - Content sections
+- `about.html`, `resume.html`, `project.html`, `content.html`, `blog.html` (the "Writing" section, `data-page="writing"`), `contact.html` - Content sections
 
-**Navigation Pattern**: Button text in `navbar.html` must match the `data-page` value in the corresponding component for navigation to work. See [loader.js#L20-L36](../assets/js/loader.js).
+**Navigation Pattern**: Button text in `navbar.html`, lowercased, must match the `data-page` value of its component. Buttons are matched by text, not by position. `index.html#resume` (any section name) opens that section directly. See `showPage()` in [loader.js](../assets/js/loader.js).
 
 ## Critical Data Attributes
 
@@ -38,8 +37,8 @@ This codebase relies heavily on **data attributes** for JavaScript behavior bind
 | `data-page="section-name"`                        | Identifies content sections for navigation     | All component articles   |
 | `data-nav-link`                                   | Navigation buttons that trigger page switching | navbar.html              |
 | `data-sidebar` / `data-sidebar-btn`               | Mobile sidebar toggle functionality            | sidebar.html, index.html |
-| `data-filter-item` / `data-filter-btn`            | Project filtering by category                  | project.html             |
-| `data-testimonials-item`                          | Modal trigger for testimonials                 | about.html               |
+| `data-filter-item` / `data-filter-btn`            | Filtering by category, per section             | project.html, content.html |
+| `data-base="../"`                                 | Path from a page to the site root              | `<body>` of pages in subfolders |
 | `data-form` / `data-form-input` / `data-form-btn` | Contact form validation                        | contact.html             |
 
 ## Key Workflows
@@ -61,14 +60,7 @@ This codebase relies heavily on **data attributes** for JavaScript behavior bind
    <div id="new-section-container"></div>
    ```
 
-3. Load component in [loader.js](../assets/js/loader.js) `DOMContentLoaded` handler:
-
-   ```javascript
-   await loadComponent(
-     "new-section-container",
-     "./components/new-section.html"
-   );
-   ```
+3. Add the section name to the `sections` list in [loader.js](../assets/js/loader.js); it loads `components/<name>.html` into `<name>-container`.
 
 4. Add navigation button to [components/navbar.html](../components/navbar.html):
 
@@ -109,11 +101,11 @@ Navigate to `http://localhost:8000`
 
 - Components: kebab-case HTML files in `/components/`
 - Assets: organized in `/assets/{css,js,images}/`
-- Standalone pages: Individual HTML files in root (e.g., `Analog-filter-design.html`, `machine-learning.html`) are **self-contained full pages** with their own inline sidebar/navbar HTML (not using component system). These are for deep-linked content from project items.
+- Detail pages: case studies in `pages/projects/`, plus older detail and teaching pages in the root (e.g. `machine-learning.html`) and `pages/visualTrading.html`. They have no navbar; their sidebar is an empty `#sidebar-container` that loader.js fills from `components/sidebar.html`. Pages in subfolders set `<body data-base="../">` (or `../../`) so loader.js can find components and fix the components' `./` links.
 
 ### CSS Architecture
 
-- Single stylesheet: [assets/css/style.css](../assets/css/style.css) (2258 lines)
+- Single stylesheet: [assets/css/style.css](../assets/css/style.css) 
 - Uses CSS custom properties (`:root` variables) for theming
 - Mobile-first responsive design with breakpoints
 
@@ -124,10 +116,6 @@ Navigate to `http://localhost:8000`
 - Async component loading with `async/await`
 - State management through CSS classes (`.active` toggles visibility)
 
-### Backup Pattern
-
-Files with `_backup` suffix (e.g., `index_backup.html`, `about_backup.html`) represent previous versions before componentization. These are **reference only** - changes should go in the active files.
-
 ## Common Modifications
 
 ### Updating Profile Information
@@ -136,9 +124,9 @@ Edit [components/sidebar.html](../components/sidebar.html) - name, title, social
 
 ### Adding Projects
 
-Add new `<li>` with `data-filter-item` and `data-category` to [components/project.html](../components/project.html). Categories: `"finance and trading"`, `"machine learning"`, `"medical image analysis"`, etc.
+Add new `<li>` with `data-filter-item` and `data-category` to [components/project.html](../components/project.html). Categories: `"knowledge graphs"`, `"llm systems"`, `"document ai"`, `"machine learning"`, `"finance and trading"`; each needs a matching filter button and select item.
 
-Project items link to standalone HTML pages (e.g., `visualTrading.html`) which are self-contained pages with duplicated sidebar/navbar structure.
+Case-study pages live in `pages/projects/<slug>.html` with a diagram in `assets/images/projects/<slug>.svg`; copy an existing one as the template. Add new pages to [sitemap.xml](../sitemap.xml).
 
 ### Adding Content/Teaching Materials
 
@@ -153,9 +141,8 @@ All styles in [assets/css/style.css](../assets/css/style.css). Use existing CSS 
 
 ### Analytics
 
-- Google Tag Manager (GTM-TNQ669G7)
-- Google Analytics (UA-197040608-1)
-- Tags are in [index.html](../index.html) `<head>` and before `</body>`
+- Google Tag Manager (GTM-TNQ669G7) snippet in [index.html](../index.html). The Universal Analytics tag was removed (UA stopped collecting data in 2023).
+- Link-preview tags (Open Graph, Twitter card) are in the index.html `<head>`; the image is `assets/images/og-image.png` (1200x630).
 
 ## External Dependencies
 
@@ -166,9 +153,9 @@ All styles in [assets/css/style.css](../assets/css/style.css). Use existing CSS 
 
 ## Important Notes
 
-- **Navigation dependency**: The navigation system matches button text to `data-page` values via `innerHTML.toLowerCase()` - this tight coupling means button text MUST match section names
-- **Component loading order matters**: Sidebar and navbar load first, then other components, then navigation initializes
-- **Active state**: "About" section displays by default via `.active` class added in [loader.js#L61-L64](../assets/js/loader.js)
-- **Dual script files**: Both `loader.js` (component loading) and `script.js` (interactivity) are required
+- **Navigation dependency**: button text, lowercased, must match the section's `data-page` value
+- **Component loading order matters**: sidebar and navbar load first, then the sections, then navigation and `initializeInteractions()`. Code in script.js must not touch component elements at load time, because they are not in the DOM yet
+- **Active state**: the section named in the URL hash is shown, otherwise About
+- **Links inside text**: the CSS reset makes every `<a>` a block; use `class="inline-link"` for links within a sentence
 - **Filtering pattern reuse**: The same data-attribute-based filtering pattern is used in both `project.html` and `content.html` components - when adding filters, ensure button text matches category values (case-insensitive)
-- **Standalone page duplication**: Standalone HTML pages (project detail pages) contain duplicated sidebar/navbar markup inline rather than using components - updates to profile info must be made in both `components/sidebar.html` AND individual standalone pages
+- **Profile info lives in one place**: every page loads `components/sidebar.html`, so edit only that file
