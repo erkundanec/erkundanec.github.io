@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal tool that turns NSE data into charts: live option chains, FII and DII flows, sector-wise FPI investment and a stock screener.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Visual Trading, a desktop tool for the Indian market | Kundan Kumar</title>
+  <link rel="canonical" href="https://erkundanec.github.io/pages/projects/visual-trading.html">
+
+  <!-- link previews (LinkedIn, X, Slack) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Visual Trading, a desktop tool for the Indian market | Kundan Kumar">
+  <meta property="og:description" content="A personal tool that turns NSE data into charts: live option chains, FII and DII flows, sector-wise FPI investment and a stock screener.">
+  <meta property="og:url" content="https://erkundanec.github.io/pages/projects/visual-trading.html">
+  <meta property="og:image" content="https://erkundanec.github.io/assets/images/projects/visual-trading-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Visual Trading, a desktop tool for the Indian market | Kundan Kumar">
+  <meta name="twitter:description" content="A personal tool that turns NSE data into charts: live option chains, FII and DII flows, sector-wise FPI investment and a stock screener.">
+  <meta name="twitter:image" content="https://erkundanec.github.io/assets/images/projects/visual-trading-og.png">
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../" data-section="project">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <nav class="navbar" data-navbar>
+        <div id="navbar-container"></div>
+      </nav>
+
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Visual Trading, a desktop tool for the Indian market</h2>
+          <p class="case-meta">Finance and Trading &middot; Personal project</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/VisualTrading_1.png" alt="Visual Trading main window with a calendar, market buttons and the Visual Trading logo">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Why I built it</h3>
+          <p>I started trading in the Indian stock market in September 2020. At first I treated trading as gambling, but during the lockdown, with spare time and everyone talking about markets going up, I became more active.</p>
+          <p>Before each trade I checked data on the NSE website, and that took far too long. As an academic used to data analysis and code, I started writing scripts to read the data visually instead of number by number. The aim was simple: analyse a stock or the whole market quickly enough to decide.</p>
+          <h3 class="h3">What it does</h3>
+          <p>Visual Trading processes NSE data both live and historically, so it works for intraday trading as well as for research. Every function is one click away, and screens can be defined on the fly.</p>
+          <ul class="case-list">
+            <li><strong>Live market.</strong> Price action and changes in the option chain at different strikes, to read how the market or a stock is behaving.</li>
+            <li><strong>Option chain and Greeks.</strong> Visual option chains for stocks and indices, to find likely support and resistance, with the Greeks alongside.</li>
+            <li><strong>Option strategy builder.</strong> Multi-leg strategies, compared side by side, including adjustments.</li>
+            <li><strong>Stock screener.</strong> Filter index constituents, symbol lists or a watchlist with criteria defined on the fly.</li>
+            <li><strong>Historical analysis.</strong> Money flowing in and out of a stock, delivery data, FII and DII activity, and fortnightly sector-wise FPI investment.</li>
+            <li><strong>Utilities.</strong> RSI-to-price and price-to-RSI calculators across timeframes, automatic download of bhavcopy, symbol lists and expiry dates, and customisable buttons.</li>
+          </ul>
+          <h3 class="h3">A look inside</h3>
+          <figure class="case-figure">
+            <img src="../../assets/images/option-chain-01.png" alt="Bar charts of open interest and change in open interest across strike prices for an index" loading="lazy">
+            <figcaption>Option chain of an index: open interest and its change at each strike, with spot, future, expiry and put-call ratio on top.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="../../assets/images/FII-DII-Data_01.png" alt="Tables of FII, DII, client and proprietary positions in index futures and options" loading="lazy">
+            <figcaption>Daily participant-wise positions: FIIs, DIIs, clients and proprietary traders across futures and options.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="../../assets/images/FII-DII-Data_03.png" alt="Line charts of monthly and cumulative FII and DII net purchases" loading="lazy">
+            <figcaption>Monthly and cumulative FII and DII net purchases over several years.</figcaption>
+          </figure>
+          <figure class="case-figure">
+            <img src="../../assets/images/FPI_03.png" alt="Horizontal bar chart of foreign portfolio net investment by sector for 16 to 31 March 2024" loading="lazy">
+            <figcaption>Foreign portfolio net investment by sector for one fortnight.</figcaption>
+          </figure>
+          <h3 class="h3">What I took from it</h3>
+          <p>Seeing the data beats reading it. A chart of open interest across strikes shows support and resistance in a second that a table hides, and that speed is what a trading decision needs.</p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

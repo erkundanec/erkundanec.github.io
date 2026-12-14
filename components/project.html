@@ -1,4 +1,4 @@
-<article class="project" data-page="project" id="project">
+<article class="project" data-page="project">
   <header>
     <h2 class="h2 article-title">Project</h2>
   </header>
@@ -105,7 +105,7 @@
             </div>
             <img src="./assets/images/projects/omr-handwriting-recognition.svg" alt="Diagram: omr and handwriting recognition" loading="lazy">
           </figure>
-          <p class="project-tags"><span class="project-tag">Document AI</span></p>
+          <p class="project-tags"><span class="project-tag">Document AI</span><span class="project-tag status">In production</span></p>
           <h3 class="project-title">OMR and handwriting recognition</h3>
           <p class="project-category">Reading bubbles and handwritten fields from exam sheets, with a review flag on every low-confidence field.</p>
         </a>
@@ -143,45 +143,45 @@
     <h3 class="h3 projects-subtitle">Earlier work, 2019 to 2022</h3>
 
     <ul class="project-list">
+      <li class="project-item active" data-filter-item data-category="machine learning">
+        <a href="pages/projects/retinal-vessel-segmentation.html">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="eye-outline"></ion-icon>
+            </div>
+            <img src="./assets/images/Retinal_Seg.png" alt="Retinal photograph and its segmented vessel map" loading="lazy">
+          </figure>
+          <p class="project-tags"><span class="project-tag">Machine Learning</span><span class="project-tag status">Research</span></p>
+          <h3 class="project-title">Retinal vessel segmentation, from filters to a small U-Net</h3>
+          <p class="project-category">Four papers on extracting blood vessels from retinal images, from tuned filters to a scaled-down U-Net, all measured on the DRIVE dataset.</p>
+        </a>
+      </li>
+
+      <li class="project-item active" data-filter-item data-category="machine learning">
+        <a href="pages/projects/oral-cancer-histopathology.html">
+          <figure class="project-img">
+            <div class="project-item-icon-box">
+              <ion-icon name="eye-outline"></ion-icon>
+            </div>
+            <img src="./assets/images/Oral_Sq.jpeg" alt="Stained histopathology image of oral tissue" loading="lazy">
+          </figure>
+          <p class="project-tags"><span class="project-tag">Machine Learning</span><span class="project-tag status">Research</span></p>
+          <h3 class="project-title">Oral cancer classification from histopathology images</h3>
+          <p class="project-category">Deep learning to tell benign from malignant oral tissue and to grade squamous cell carcinoma, in two published studies I co-supervised.</p>
+        </a>
+      </li>
+
       <li class="project-item active" data-filter-item data-category="finance and trading">
-        <a href="pages/visualTrading.html">
+        <a href="pages/projects/visual-trading.html">
           <figure class="project-img">
             <div class="project-item-icon-box">
               <ion-icon name="eye-outline"></ion-icon>
             </div>
-            <img src="./assets/images/VisualTrading_1.png" alt="Visual Trading stock chart tool" loading="lazy">
+            <img src="./assets/images/VisualTrading_1.png" alt="Visual Trading main window" loading="lazy">
           </figure>
-          <p class="project-tags"><span class="project-tag">Finance and Trading</span></p>
-          <h3 class="project-title">Visual Trading</h3>
-          <p class="project-category">Tool to analyse the stock market</p>
-        </a>
-      </li>
-
-      <li class="project-item active" data-filter-item data-category="machine learning">
-        <a href="retinal-vessel-detection.html">
-          <figure class="project-img">
-            <div class="project-item-icon-box">
-              <ion-icon name="eye-outline"></ion-icon>
-            </div>
-            <img src="./assets/images/Retinal_Seg.png" alt="Segmented retinal blood vessels" loading="lazy">
-          </figure>
-          <p class="project-tags"><span class="project-tag">Machine Learning</span></p>
-          <h3 class="project-title">Retinal Vessel Detection</h3>
-          <p class="project-category">Using Gabor filters</p>
-        </a>
-      </li>
-
-      <li class="project-item active" data-filter-item data-category="machine learning">
-        <a href="oral-squamous-classification.html">
-          <figure class="project-img">
-            <div class="project-item-icon-box">
-              <ion-icon name="eye-outline"></ion-icon>
-            </div>
-            <img src="./assets/images/Oral_Sq.jpeg" alt="Oral histopathology image" loading="lazy">
-          </figure>
-          <p class="project-tags"><span class="project-tag">Machine Learning</span></p>
-          <h3 class="project-title">Oral Squamous Cell Classification</h3>
-          <p class="project-category">Using transfer learning</p>
+          <p class="project-tags"><span class="project-tag">Finance and Trading</span><span class="project-tag status">Personal project</span></p>
+          <h3 class="project-title">Visual Trading, a desktop tool for the Indian market</h3>
+          <p class="project-category">A personal tool that turns NSE data into charts: live option chains, FII and DII flows, sector-wise FPI investment and a stock screener.</p>
         </a>
       </li>
     </ul>

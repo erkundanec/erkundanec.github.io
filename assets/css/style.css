@@ -2390,3 +2390,47 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 /* show the focus ring for keyboard users only, not after a mouse click */
 :focus:not(:focus-visible) { outline: none; }
+
+/* figures, captions and lists inside case studies */
+.case-text .case-figure { margin: 18px 0 22px; }
+
+.case-figure.light { background: #fff; padding: 12px; }
+
+.case-figure figcaption {
+  color: var(--light-gray-70);
+  font-size: var(--fs-7);
+  line-height: 1.5;
+  padding: 10px 14px 12px;
+  background: var(--eerie-black-1);
+}
+
+.case-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 6px 0 18px;
+  padding-left: 18px;
+  color: var(--light-gray);
+  font-size: var(--fs-6);
+  line-height: 1.6;
+}
+
+.case-list li { list-style: disc; }
+
+.case-list strong { color: var(--white-2); font-weight: var(--fw-500); }
+
+/* case-study titles in sentence case, like the cards */
+.case-study .article-title { text-transform: none; }
+
+.case-text strong { color: var(--white-2); font-weight: var(--fw-500); }
+
+/* white padding goes round the image only, so the caption matches other figures */
+.case-figure.light { background: none; padding: 0; }
+.case-figure.light img { background: #fff; padding: 12px; }
+
+/* tall screenshots and charts are scaled to fit instead of filling the screen */
+.case-text .case-figure img {
+  max-height: 560px;
+  object-fit: contain;
+  background: var(--eerie-black-1);
+}

@@ -36,17 +36,17 @@
     <priority>0.80</priority>
   </url>
   <url>
-    <loc>https://erkundanec.github.io/pages/visualTrading.html</loc>
+    <loc>https://erkundanec.github.io/pages/projects/visual-trading.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://erkundanec.github.io/retinal-vessel-detection.html</loc>
+    <loc>https://erkundanec.github.io/pages/projects/retinal-vessel-segmentation.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.60</priority>
   </url>
   <url>
-    <loc>https://erkundanec.github.io/oral-squamous-classification.html</loc>
+    <loc>https://erkundanec.github.io/pages/projects/oral-cancer-histopathology.html</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.60</priority>
   </url>

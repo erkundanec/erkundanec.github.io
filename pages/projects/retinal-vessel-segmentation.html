@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Four papers on extracting blood vessels from retinal images, from tuned filters to a scaled-down U-Net, all measured on the DRIVE dataset.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Retinal vessel segmentation, from filters to a small U-Net | Kundan Kumar</title>
+  <link rel="canonical" href="https://erkundanec.github.io/pages/projects/retinal-vessel-segmentation.html">
+
+  <!-- link previews (LinkedIn, X, Slack) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Retinal vessel segmentation, from filters to a small U-Net | Kundan Kumar">
+  <meta property="og:description" content="Four papers on extracting blood vessels from retinal images, from tuned filters to a scaled-down U-Net, all measured on the DRIVE dataset.">
+  <meta property="og:url" content="https://erkundanec.github.io/pages/projects/retinal-vessel-segmentation.html">
+  <meta property="og:image" content="https://erkundanec.github.io/assets/images/projects/retinal-vessel-segmentation-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Retinal vessel segmentation, from filters to a small U-Net | Kundan Kumar">
+  <meta name="twitter:description" content="Four papers on extracting blood vessels from retinal images, from tuned filters to a scaled-down U-Net, all measured on the DRIVE dataset.">
+  <meta name="twitter:image" content="https://erkundanec.github.io/assets/images/projects/retinal-vessel-segmentation-og.png">
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../" data-section="project">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <nav class="navbar" data-navbar>
+        <div id="navbar-container"></div>
+      </nav>
+
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Retinal vessel segmentation, from filters to a small U-Net</h2>
+          <p class="case-meta">Machine Learning &middot; Research</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/Retinal_Seg.png" alt="A colour retinal photograph next to its segmented blood vessel map, white vessels on black">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Problem</h3>
+          <p>The blood vessels in a retinal photograph show how diseases such as diabetic retinopathy progress. Tracing them by hand is slow, so the goal is to segment the vessel map automatically, labelling every pixel as vessel or background. The hard parts are the optic disc, the fovea and exudates, which look like vessels or hide them, and the bright reflex along the centre of wide vessels.</p>
+          <h3 class="h3">My role</h3>
+          <p>Between 2018 and 2022 I worked on this with colleagues and students at ITER, Siksha &#x27;O&#x27; Anusandhan University. I am first author of the Gabor wavelet and U-Net papers, second author of the matched filter paper, and the supervising author of the top-hat paper.</p>
+          <h3 class="h3">Data</h3>
+          <p>All four papers use DRIVE, a public benchmark of 40 colour retinal photographs (20 for training, 20 for testing) with vessel maps drawn by hand. A second annotator&#x27;s maps give a human reference point.</p>
+          <h3 class="h3">The series</h3>
+          <p><strong>Gabor wavelets (2020).</strong> Morphological preprocessing, then 2D Gabor wavelet responses to bring out vessels of different widths and directions, without any training.</p>
+          <p><strong>Matched filters (2019).</strong> A modified multiscale matched filter combined with the first derivative of a Gaussian, after top-hat transformation and contrast-limited histogram equalisation. The derivative response sets the threshold, which cuts false vessel pixels.</p>
+          <p><strong>Top-hat with B-COSFIRE (2022).</strong> Top-hat preprocessing feeding a fine-tuned B-COSFIRE filter, with small pixel clusters removed afterwards to reduce false positives. Still entirely unsupervised.</p>
+          <figure class="case-figure light">
+            <img src="../../assets/images/projects/retinal-tophat-steps.png" alt="Eight processing stages of a retinal image, from the colour input through green channel, inversion, padding, top-hat, CLAHE and B-COSFIRE response to the final binary vessel map" loading="lazy">
+            <figcaption>Top-hat pipeline: (a) input, (b) green channel, (c) inverted, (d) padded, (e) top-hat transform, (f) CLAHE, (g) B-COSFIRE response, (h) binary vessel map. From Das, Praharaj, Swain, Agarwal and Kumar, arXiv:2203.10005, CC BY 4.0.</figcaption>
+          </figure>
+          <p><strong>Scaled U-Net (2022).</strong> The same preprocessing (grayscale, top-hat, CLAHE), then a U-Net scaled down to fewer trainable parameters, trained on 9,500 random 48 by 48 patches. It passed 95% accuracy within 15 epochs and resists the central vessel reflex.</p>
+          <figure class="case-figure">
+            <img src="../../assets/images/projects/retinal-unet-results.png" alt="Four DRIVE test images in three rows: preprocessed input, hand-drawn ground truth and the scaled U-Net output, which closely matches the ground truth" loading="lazy">
+            <figcaption>Scaled U-Net on DRIVE test images. Rows: preprocessed input, ground truth, model output; the fourth column is a pathological image. From Kumar and Agarwal, arXiv:2203.10014, CC BY 4.0.</figcaption>
+          </figure>
+          <h3 class="h3">Results</h3>
+          <div class="case-table-wrap">
+          <table class="case-table">
+            <caption>DRIVE test set. Gabor wavelet results as reported in the top-hat paper. The matched filter paper is not open access, so its figures are not repeated here.</caption>
+            <thead><tr><th scope="col">Method</th><th scope="col">Training</th><th scope="col">Sensitivity</th><th scope="col">Accuracy</th><th scope="col">AUC</th></tr></thead>
+            <tbody>
+<tr><td>Gabor wavelets (2020)</td><td>none</td><td>0.7503</td><td>0.9432</td><td>0.9524</td></tr>
+<tr><td>Top-hat with B-COSFIRE (2022)</td><td>none</td><td>0.7531</td><td>0.9466</td><td>0.9603</td></tr>
+<tr><td>Scaled U-Net (2022)</td><td>supervised</td><td>0.7830</td><td>0.9547</td><td>0.9762</td></tr>
+<tr><td>Second human annotator</td><td></td><td>0.7760</td><td>0.9473</td><td></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3 class="h3">What I took from it</h3>
+          <p>Preprocessing carried the series. Top-hat transformation, which removes uneven background light, helped every method from simple filters to the U-Net, and let a smaller network train faster.</p>
+          <p>Accuracy alone says little here: most pixels are background, so even a second human annotator scores about 0.947. Sensitivity and AUC separate the methods better.</p>
+          <h3 class="h3">Papers</h3>
+          <ul class="case-list">
+            <li><a href="https://doi.org/10.1007/978-981-15-1081-6_35" target="_blank" class="inline-link">Automated retinal vessel segmentation based on morphological preprocessing and 2D-Gabor wavelets</a> ICACIE 2018, Springer, 2020.</li>
+            <li><a href="https://doi.org/10.1109/ICAML48257.2019.00024" target="_blank" class="inline-link">Blood vessel detection using modified multiscale MF-FDOG filters for diabetic retinopathy</a> ICAML 2019, IEEE.</li>
+            <li><a href="https://doi.org/10.48550/arXiv.2203.10005" target="_blank" class="inline-link">Application of top-hat transformation for enhanced blood vessel extraction</a> arXiv, 2022.</li>
+            <li><a href="https://doi.org/10.48550/arXiv.2203.10014" target="_blank" class="inline-link">Parametric scaling of preprocessing assisted U-net architecture for improvised retinal vessel segmentation</a> arXiv, 2022.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

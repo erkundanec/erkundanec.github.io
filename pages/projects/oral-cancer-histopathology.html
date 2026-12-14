@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Deep learning to tell benign from malignant oral tissue and to grade squamous cell carcinoma, in two published studies I co-supervised.">
+  <meta name="author" content="Kundan Kumar">
+  <title>Oral cancer classification from histopathology images | Kundan Kumar</title>
+  <link rel="canonical" href="https://erkundanec.github.io/pages/projects/oral-cancer-histopathology.html">
+
+  <!-- link previews (LinkedIn, X, Slack) -->
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Oral cancer classification from histopathology images | Kundan Kumar">
+  <meta property="og:description" content="Deep learning to tell benign from malignant oral tissue and to grade squamous cell carcinoma, in two published studies I co-supervised.">
+  <meta property="og:url" content="https://erkundanec.github.io/pages/projects/oral-cancer-histopathology.html">
+  <meta property="og:image" content="https://erkundanec.github.io/assets/images/projects/oral-cancer-histopathology-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Oral cancer classification from histopathology images | Kundan Kumar">
+  <meta name="twitter:description" content="Deep learning to tell benign from malignant oral tissue and to grade squamous cell carcinoma, in two published studies I co-supervised.">
+  <meta name="twitter:image" content="https://erkundanec.github.io/assets/images/projects/oral-cancer-histopathology-og.png">
+
+  <link rel="shortcut icon" href="../../assets/images/logo4.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <script src="../../assets/js/loader.js"></script>
+</head>
+
+<body data-base="../../" data-section="project">
+  <main>
+    <aside class="sidebar" data-sidebar>
+      <div id="sidebar-container"></div>
+    </aside>
+
+    <div class="main-content">
+      <nav class="navbar" data-navbar>
+        <div id="navbar-container"></div>
+      </nav>
+
+      <article class="case-study active">
+        <header>
+          <a href="../../index.html#project" class="back-link">
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>All projects</span>
+          </a>
+          <h2 class="h2 article-title">Oral cancer classification from histopathology images</h2>
+          <p class="case-meta">Machine Learning &middot; Research</p>
+        </header>
+
+        <figure class="case-figure">
+          <img src="../../assets/images/Oral_Sq.jpeg" alt="Stained histopathology image of oral tissue">
+        </figure>
+
+        <section class="about-text case-text">
+          <h3 class="h3">Problem</h3>
+          <p>Squamous cell carcinoma accounts for about 90% of oral cancers. Diagnosis rests on a pathologist reading stained tissue slides, which is slow, needs scarce expertise and varies between observers. Two questions matter: is the tissue benign or malignant, and if malignant, how differentiated is it, from well to poorly differentiated (low to high grade).</p>
+          <h3 class="h3">My role</h3>
+          <p>I co-supervised this work as one of the faculty authors at Siksha &#x27;O&#x27; Anusandhan University. Santisudha Panigrahi led both studies, with oral pathologists from the Institute of Medical Sciences and SUM Hospital among the co-authors.</p>
+          <h3 class="h3">Data</h3>
+          <p>For benign against malignant: 4,000 image patches of 256 by 256 pixels at 100 times magnification, 2,000 per class, from slides collected at the Institute of Dental Sciences, SUM Hospital, with ethics clearance, plus a public dataset. 80% were used for training and 20% for testing.</p>
+          <p>For grading: 1,200 patches, 400 each of well, moderately and poorly differentiated carcinoma.</p>
+          <figure class="case-figure light">
+            <img src="../../assets/images/projects/oral-mbe-patches.jpg" alt="Six stained tissue patches in three columns: well, moderately and poorly differentiated oral squamous cell carcinoma" loading="lazy">
+            <figcaption>Sample patches: (a) well, (b) moderately and (c) poorly differentiated carcinoma. From Panigrahi, Bhuyan, Kumar, Nayak and Swarnkar, Mathematical Biosciences and Engineering, 2022, CC BY 4.0.</figcaption>
+          </figure>
+          <h3 class="h3">Approach</h3>
+          <p><strong>Benign against malignant (Heliyon, 2023):</strong> five ImageNet networks, VGG16, VGG19, InceptionV3, ResNet50 and MobileNet, fine-tuned with about half their layers frozen, compared with a 10-layer CNN trained from scratch.</p>
+          <p><strong>Grading (Mathematical Biosciences and Engineering, 2022):</strong> an improved residual network for three classes. Three candidate block designs were compared, and the best, ResNet13-A, was kept.</p>
+          <h3 class="h3">Results</h3>
+          <div class="case-table-wrap">
+          <table class="case-table">
+            <caption>Benign against malignant, test set (Heliyon, 2023).</caption>
+            <thead><tr><th scope="col">Model</th><th scope="col">Accuracy</th><th scope="col">Precision</th><th scope="col">Recall</th></tr></thead>
+            <tbody>
+<tr><td>ResNet50, fine-tuned</td><td>0.96</td><td>0.97</td><td>0.96</td></tr>
+<tr><td>InceptionV3, fine-tuned</td><td>0.95</td><td>0.96</td><td>0.95</td></tr>
+<tr><td>MobileNet, fine-tuned</td><td>0.95</td><td>0.94</td><td>0.94</td></tr>
+<tr><td>10-layer CNN from scratch</td><td>0.93</td><td>0.93</td><td>0.93</td></tr>
+<tr><td>VGG19, fine-tuned</td><td>0.92</td><td>0.93</td><td>0.90</td></tr>
+<tr><td>VGG16, fine-tuned</td><td>0.91</td><td>0.92</td><td>0.91</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <div class="case-table-wrap">
+          <table class="case-table">
+            <caption>Grading with ResNet13-A, 97.59% overall accuracy (Mathematical Biosciences and Engineering, 2022).</caption>
+            <thead><tr><th scope="col">Grade</th><th scope="col">Sensitivity</th><th scope="col">Specificity</th><th scope="col">Precision</th></tr></thead>
+            <tbody>
+<tr><td>Well differentiated</td><td>0.93</td><td>0.92</td><td>0.96</td></tr>
+<tr><td>Moderately differentiated</td><td>0.94</td><td>0.93</td><td>0.98</td></tr>
+<tr><td>Poorly differentiated</td><td>0.95</td><td>0.97</td><td>0.97</td></tr>
+            </tbody>
+          </table>
+          </div>
+          <h3 class="h3">What I took from it</h3>
+          <p>Features learned from everyday photographs transfer to stained tissue: with a few thousand patches, the fine-tuned networks beat a CNN trained from scratch.</p>
+          <p>For a clinical tool, balanced sensitivity and specificity across every grade matters more than one overall accuracy figure.</p>
+          <h3 class="h3">Papers</h3>
+          <ul class="case-list">
+            <li><a href="https://doi.org/10.1016/j.heliyon.2023.e13444" target="_blank" class="inline-link">Classifying histopathological images of oral squamous cell carcinoma using deep transfer learning</a> Heliyon, 2023.</li>
+            <li><a href="https://doi.org/10.3934/mbe.2022090" target="_blank" class="inline-link">Multistage classification of oral histopathological images using improved residual network</a> Mathematical Biosciences and Engineering, 2022.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>
