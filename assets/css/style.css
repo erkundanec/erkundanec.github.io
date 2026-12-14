@@ -156,6 +156,13 @@ input, textarea {
 
 html { font-family: var(--ff-poppins); }
 
+/* always reserve the scrollbar's space, so short tabs (Content, Writing) don't shift sideways */
+html { overflow-y: scroll; }
+
+@supports (scrollbar-gutter: stable) {
+  html { overflow-y: auto; scrollbar-gutter: stable; }
+}
+
 body { background: var(--smoky-black); }
 
 
