@@ -999,41 +999,27 @@ border-radius: 20px;
 
 
 /**
- * skills 
+ * skills
  */
 
-.skills-title { margin-bottom: 20px; }
-
-.skills-list { padding: 20px; }
-
-
-.skills-item:not(:last-child) { margin-bottom: 15px; }
-
-.skill .title-wrapper {
+.skill-tags {
   display: flex;
-  align-items: center;
-  gap: 5px;
-  margin-bottom: 8px;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
 }
 
-.skill .title-wrapper data {
+.skill-tags li {
+  background: var(--border-gradient-onyx);
   color: var(--light-gray);
   font-size: var(--fs-7);
   font-weight: var(--fw-300);
+  padding: 4px 12px;
+  border-radius: 14px;
+  box-shadow: var(--shadow-1);
 }
 
-.skill-progress-bg {
-  background: var(--jet);
-  width: 100%;
-  height: 8px;
-  border-radius: 10px;
-}
-
-.skill-progress-fill {
-  background: var(--text-gradient-yellow);
-  height: 100%;
-  border-radius: inherit;
-}
+.publications-note { margin-bottom: 20px; }
 
 
 
@@ -1712,7 +1698,6 @@ textarea.form-input::-webkit-resizer { display: none; }
     left: -43px;
   }
 
-  .skills-item:not(:last-child) { margin-bottom: 25px; }
 
 
 
@@ -2126,30 +2111,6 @@ textarea.form-input::-webkit-resizer { display: none; }
 
   .timeline-text { max-width: 700px; }
 
-}
-
-.skills-list.two-column {
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.skills-column {
-  flex: 1 0 calc(50% - 10px); /* Adjust as needed */
-  max-width: calc(50% - 10px); /* Adjust as needed */
-  margin-right: 20px; /* Adjust the space between columns */
-}
-
-.skills-column:last-child {
-  margin-right: 0; /* Remove margin from the last column */
-}
-
-.skills-column-inner {
-  display: flex;
-  flex-direction: column;
-}
-
-.skills-item {
-  margin-bottom: 20px; /* Adjust as needed */
 }
 
 .blue-text {
