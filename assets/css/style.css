@@ -1090,12 +1090,26 @@ border-radius: 20px;
   --ionicon-stroke-width: 32px;
 }
 
-.skill-card .skill-tags { margin-top: 0; }
+/* inside a card the skills are plain text with dot separators, not pills */
+.skill-card .skill-tags {
+  margin-top: 0;
+  gap: 4px 0;
+}
 
 .skill-card .skill-tags li {
-  background: var(--onyx);
-  border: 1px solid var(--jet);
+  background: none;
   box-shadow: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: var(--fs-6);
+  line-height: 1.6;
+}
+
+.skill-card .skill-tags li:not(:last-child)::after {
+  content: "\00b7";
+  margin: 0 9px;
+  color: var(--orange-yellow-crayola);
+  font-weight: var(--fw-500);
 }
 
 @media (min-width: 768px) {
