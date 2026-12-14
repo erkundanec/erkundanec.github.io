@@ -48,7 +48,7 @@ This codebase relies heavily on **data attributes** for JavaScript behavior bind
 1. Create new component in `/components/new-section.html` with structure:
 
    ```html
-   <article class="new-section" data-page="new-section" id="new-section">
+   <article class="new-section" data-page="new-section">
      <header><h2 class="h2 article-title">Title</h2></header>
      <!-- content -->
    </article>
@@ -79,7 +79,7 @@ If clicking a nav button doesn't show the section:
 1. Check button text in `navbar.html` matches `data-page` in the component (case-insensitive)
 2. Verify the component was loaded in `loader.js`
 3. Check browser console for fetch errors (404s indicate wrong path)
-4. Ensure the component's `<article>` has both `data-page` and `id` attributes
+4. Ensure the component's `<article>` has a `data-page` attribute. Do not give it an `id` equal to a section name: `index.html#project` would then also make the browser jump to that element and scroll the page
 
 ### Testing Locally
 
