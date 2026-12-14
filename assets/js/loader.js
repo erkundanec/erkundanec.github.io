@@ -22,7 +22,8 @@ async function loadComponent(elementId, componentPath) {
     }
     
     const base = getBasePath();
-    const res = await fetch(base + componentPath.replace(/^\.\//, ''));
+    // no-cache: revalidate with the server so updated components show without a hard refresh
+    const res = await fetch(base + componentPath.replace(/^\.\//, ''), { cache: 'no-cache' });
     if (!res.ok) {
       throw new Error(`HTTP error! status: ${res.status}`);
     }
